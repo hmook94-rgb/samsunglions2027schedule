@@ -105,6 +105,14 @@ section h2 small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-si
 .ph .p img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .p button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:16px;line-height:1;cursor:pointer}
 .ph .add{aspect-ratio:1;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+nav .mineBtn{flex:none;border:1px solid #f0c419;background:#ffd23f;color:#0a2c63;padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.pop{position:fixed;inset:0;z-index:15;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.pop[hidden]{display:none}
+.popin{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 24px)}
+.pophd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.pophd b{font-family:"IBM Plex Sans KR",sans-serif;font-size:20px}
+.pophd span{flex:1;color:var(--muted);font-size:13px}
+.pop .mine{margin-top:12px}
 .carw{position:relative}
 .car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
 .car::-webkit-scrollbar{display:none}
@@ -149,12 +157,15 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bo
 </div></div>
 <nav><div class="in" id="nav"></div></nav>
 <p class="msg" id="msg"></p>
-<div class="mine" id="mine"></div>
 <main id="cal"></main>
+<div class="pop" id="minePop" hidden><div class="popin">
+  <div class="pophd"><b>★ 나의 직관 기록</b><span id="mineCount"></span><button class="btn" data-act="closeMine">닫기</button></div>
+  <div class="mine" id="mine"></div>
+</div></div>
 <div class="sheet" id="sheet" hidden><div class="panel" id="panel"></div></div>
 <div class="viewer" id="viewer" hidden><img id="viewImg" alt="직관 사진"></div>
 <input type="file" id="pick" accept="image/*" multiple hidden>
-<footer>· 앱에서는 경기 1시간 전쯤 라인업이 발표되면, 그리고 경기 시간이 바뀌거나 취소되면 알림을 보냅니다.<br>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있습니다. 기록과 사진은 이 휴대폰 안에만 저장됩니다.<br>· 구단 엠블럼은 각 구단의 상표입니다. 개인·지인 사용 용도입니다.<br>· 일정·결과·순위·라인업 출처: 다음 스포츠. 30분마다 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.<p class="tinyRow" id="tinyTest" hidden><button class="tiny" data-act="test">🔔 알림 테스트</button> <span id="testMsg"></span></p></footer>
+<footer>· 앱에서는 경기 1시간 전쯤 라인업이 발표되면, 그리고 경기 시간이 바뀌거나 취소되면 알림을 보냅니다.<br>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있고, 위쪽 ★ 직관 버튼으로 모아 볼 수 있습니다. 기록과 사진은 이 휴대폰 안에만 저장됩니다.<br>· 구단 엠블럼은 각 구단의 상표입니다. 개인·지인 사용 용도입니다.<br>· 일정·결과·순위·라인업 출처: 다음 스포츠. 30분마다 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.<p class="tinyRow" id="tinyTest" hidden><button class="tiny" data-act="test">🔔 알림 테스트</button> <span id="testMsg"></span></p></footer>
 <script>
 {
 const COLOR = { LG: "#c30452", 두산: "#131230", SSG: "#ce0e2d", KT: "#1a1a1a", KIA: "#ea0029", 롯데: "#041e42", NC: "#315288", 한화: "#ff6600", 키움: "#820024", 삼성: "#074ca1" };
@@ -229,7 +240,11 @@ const fillThumbs = async (root, keys) => {
     } catch {}
   }
 };
-let mineKeys = [];
+let mineKeys = [], carStart = 0;
+// 처음 보이는 카드: 가장 최근에 직관한 경기 (팝업이 보일 때만 위치를 잡을 수 있음)
+const placeCar = () => { const car = $("car"); if (!car || $("minePop").hidden) return; const el = car.children[carStart]; if (el) car.scrollLeft = el.offsetLeft - (car.clientWidth - el.offsetWidth) / 2; };
+const openMine = () => { $("minePop").hidden = false; document.body.style.overflow = "hidden"; history.pushState({ mine: 1 }, ""); placeCar(); };
+const hideMine = () => { $("minePop").hidden = true; document.body.style.overflow = ""; };
 
 async function renderMine() {
   const keys = Object.keys(attend).filter(k => GAMES[k]).sort();
@@ -238,7 +253,8 @@ async function renderMine() {
   const plan = keys.filter(k => !res(k) && !GAMES[k].note && k.slice(0, 10) > todayKey).length;
   // 넘겨 보기 순서: 날짜순, 처음 보이는 건 가장 최근에 직관한(오늘 이전) 경기
   mineKeys = keys;
-  let h = `<div class="box"><h2>★ 나의 직관 기록 <small>${keys.length ? keys.length + "경기" : "아직 없음"}</small></h2>`;
+  $("mineCount").textContent = keys.length ? keys.length + "경기" : "아직 없음";
+  let h = `<div class="box">`;
   if (!keys.length) h += `<p class="hint">달력에서 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있어요.</p>`;
   else {
     h += `<div class="sum"><span><b>${W}</b>승</span><span><b>${L}</b>패</span>${D ? `<span><b>${D}</b>무</span>` : ""}<span><b>${W + L ? (W / (W + L)).toFixed(3).replace(/^0/, "") : "-"}</b>직관 승률</span>${plan ? `<span><b>${plan}</b>예정</span>` : ""}</div>`;
@@ -250,8 +266,8 @@ async function renderMine() {
   if (pendingOpen) { const d = pendingOpen; pendingOpen = null; window.openGameFromApp(d); }
   const car = $("car");
   if (car) {
-    const start = Math.max(0, keys.filter(k => k.slice(0, 10) <= todayKey).length - 1);
-    car.children[start]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+    carStart = Math.max(0, keys.filter(k => k.slice(0, 10) <= todayKey).length - 1);
+    placeCar();
     const pos = () => { const i = Math.round(car.scrollLeft / Math.max(1, car.children[0].offsetWidth + 10)); $("cpos").textContent = `${Math.min(keys.length, i + 1)} / ${keys.length}`; };
     car.addEventListener("scroll", pos, { passive: true }); pos();
     await fillThumbs($("mine"), keys);
@@ -269,7 +285,7 @@ async function openList() {
 let cur = null, armed = false;
 const hideSheet = () => { $("sheet").hidden = true; cur = null; armed = false; };
 const closeSheet = () => { if (history.state?.sheet) history.back(); else hideSheet(); };
-window.addEventListener("popstate", () => { if (!$("viewer").hidden) { $("viewer").hidden = true; return; } if (!$("sheet").hidden) hideSheet(); });
+window.addEventListener("popstate", () => { if (!$("viewer").hidden) { $("viewer").hidden = true; return; } if (!$("sheet").hidden) { hideSheet(); return; } if (!$("minePop").hidden) hideMine(); });
 const openPanel = html => { $("panel").innerHTML = html; if ($("sheet").hidden) { $("sheet").hidden = false; history.pushState({ sheet: 1 }, ""); } };
 
 const appLineup = date => { try { const j = window.SamsungApp?.lineupJson?.(date); return j ? JSON.parse(j) : null; } catch { return null; } };
@@ -334,6 +350,8 @@ document.addEventListener("click", async e => {
   if (act === "prev") return slide(-1);
   if (act === "next") return slide(1);
   if (act === "list") return openList();
+  if (act === "mine") return openMine();
+  if (act === "closeMine") { if (history.state?.mine) history.back(); else hideMine(); return; }
   if (act === "test") { $("testMsg").textContent = "보내는 중…"; try { window.SamsungApp.testNotify(); } catch { $("testMsg").textContent = "앱에서만 쓸 수 있어요."; } return; }
   if (act === "save" && cur) {
     const on = $("attCk").checked, memo = $("attMemo").value.trim();
@@ -383,7 +401,7 @@ function render(data) {
 
   const months = [...new Set(games.map(g => +g.date.slice(5, 7)))].sort((a, b) => a - b);
   const curM = now.getFullYear() === year ? now.getMonth() + 1 : null;
-  $("nav").innerHTML = `<a href="#mine">★ 직관</a>` + months.map(m => `<a href="#m${m}" class="${m === curM ? "cur" : ""}">${m}월</a>`).join("");
+  $("nav").innerHTML = `<button type="button" class="mineBtn" data-act="mine">★ 직관</button>` + months.map(m => `<a href="#m${m}" class="${m === curM ? "cur" : ""}">${m}월</a>`).join("");
   GAMES = {}; games.forEach(x => { GAMES[x.date + "|" + x.time] = x; });
   $("cal").innerHTML = months.map(m => {
     const first = new Date(year, m - 1, 1).getDay(), days = new Date(year, m, 0).getDate();
