@@ -1,0 +1,66 @@
+package kr.samsung2027.schedule;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.Window;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+/** 앱 화면: GitHub Pages 에 올린 달력을 그대로 보여줍니다. 열 때마다 위젯도 새로 받아옵니다. */
+public class MainActivity extends Activity {
+    private WebView web;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Window w = getWindow();
+        w.setStatusBarColor(0xFF074CA1);
+
+        web = new WebView(this);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                if (u.toString().startsWith(BuildConfig.APP_URL)) return false;
+                startActivity(new Intent(Intent.ACTION_VIEW, u)); // 다른 사이트는 브라우저로
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    view.loadDataWithBaseURL(null,
+                            "<html><body style='font-family:sans-serif;padding:32px;color:#0a2c63'>"
+                                    + "<h2>인터넷 연결을 확인해 주세요</h2><p>처음 한 번은 인터넷이 필요합니다. 연결한 뒤 앱을 다시 열어 주세요.</p></body></html>",
+                            "text/html", "utf-8", null);
+                }
+            }
+        });
+        setContentView(web);
+        if (savedInstanceState != null) web.restoreState(savedInstanceState);
+        else web.loadUrl(BuildConfig.APP_URL);
+
+        GamesWidget.refresh(this);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        web.saveState(outState);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+}

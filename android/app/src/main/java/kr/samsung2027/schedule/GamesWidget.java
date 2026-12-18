@@ -1,0 +1,164 @@
+package kr.samsung2027.schedule;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.widget.RemoteViews;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
+
+/** 홈 화면 위젯: 다음 경기(홈은 파란색, 원정은 하늘색), 날짜·시간·구장, 시즌 전적과 지난 경기 결과. */
+public class GamesWidget extends AppWidgetProvider {
+    private static final String PREFS = "games";
+    private static final String KEY = "json";
+    private static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
+        final PendingResult pending = goAsync();
+        final Context app = context.getApplicationContext();
+        new Thread(() -> {
+            try {
+                refreshNow(app);
+            } finally {
+                pending.finish();
+            }
+        }).start();
+    }
+
+    /** 앱을 열 때도 부릅니다. 네트워크는 백그라운드 스레드에서 씁니다. */
+    public static void refresh(Context context) {
+        final Context app = context.getApplicationContext();
+        new Thread(() -> refreshNow(app)).start();
+    }
+
+    private static void refreshNow(Context app) {
+        SharedPreferences prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        try {
+            String json = download(BuildConfig.APP_URL + "data/games.json");
+            parse(json); // 형식이 맞는지 먼저 확인
+            prefs.edit().putString(KEY, json).apply();
+        } catch (Exception ignored) {
+            // 인터넷이 없으면 마지막으로 받은 데이터를 씁니다.
+        }
+        render(app, prefs.getString(KEY, null));
+    }
+
+    private static String download(String address) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(address + "?t=" + (System.currentTimeMillis() / 600000)).openConnection();
+        c.setConnectTimeout(8000);
+        c.setReadTimeout(8000);
+        c.setUseCaches(false);
+        try {
+            if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+            try (InputStream in = c.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                return new String(out.toByteArray(), StandardCharsets.UTF_8);
+            }
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    /** data/games.json 의 standing.rank. 개막 전이나 없으면 0. */
+    static int parseRank(String json) {
+        try {
+            JSONObject st = new JSONObject(json).optJSONObject("standing");
+            return st == null ? 0 : st.optInt("rank", 0);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    static List<Game> parse(String json) throws Exception {
+        JSONArray arr = new JSONObject(json).getJSONArray("games");
+        List<Game> list = new ArrayList<>();
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.getJSONObject(i);
+            JSONObject r = o.optJSONObject("result");
+            list.add(new Game(
+                    LocalDate.parse(o.getString("date")),
+                    o.optString("time", ""),
+                    o.optBoolean("home", false),
+                    o.optString("op", ""),
+                    o.optString("park", ""),
+                    r != null,
+                    r != null ? r.optInt("my", 0) : 0,
+                    r != null ? r.optInt("op", 0) : 0,
+                    r != null ? r.optString("w", "") : "",
+                    o.optString("note", "")));
+        }
+        list.sort((a, b) -> {
+            int c = a.date.compareTo(b.date);
+            return c != 0 ? c : a.time.compareTo(b.time);
+        });
+        return list;
+    }
+
+    private static void render(Context app, String json) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(app);
+        int[] ids = manager.getAppWidgetIds(new ComponentName(app, GamesWidget.class));
+        if (ids == null || ids.length == 0) return;
+
+        RemoteViews v = new RemoteViews(app.getPackageName(), R.layout.widget);
+        Summary s = null;
+        if (json != null) {
+            try {
+                s = Summary.of(parse(json), LocalDate.now(SEOUL), parseRank(json));
+            } catch (Exception ignored) {
+            }
+        }
+
+        boolean home = s == null || s.next == null || s.next.home;
+        int ink = home ? Color.WHITE : Color.parseColor("#0A2C63");
+        int soft = home ? Color.parseColor("#CCFFFFFF") : Color.parseColor("#B30A2C63");
+        v.setInt(R.id.root, "setBackgroundResource", home ? R.drawable.bg_home : R.drawable.bg_away);
+        v.setInt(R.id.tag, "setBackgroundResource", home ? R.drawable.tag_home : R.drawable.tag_away);
+        v.setImageViewResource(R.id.emblem, home ? R.drawable.emblem_home : R.drawable.emblem_away);
+        v.setTextColor(R.id.tag, home ? Color.parseColor("#074CA1") : Color.WHITE);
+        v.setTextColor(R.id.label, soft);
+        v.setTextColor(R.id.hero, ink);
+        v.setTextColor(R.id.date, home ? Color.parseColor("#FFD23F") : Color.parseColor("#0A2C63"));
+        v.setTextColor(R.id.park, ink);
+        v.setTextColor(R.id.foot, soft);
+
+        if (s == null) {
+            v.setTextViewText(R.id.tag, "");
+            v.setTextViewText(R.id.hero, "일정 받는 중");
+            v.setTextViewText(R.id.date, "");
+            v.setTextViewText(R.id.park, "");
+            v.setTextViewText(R.id.foot, "인터넷에 연결되면 표시됩니다");
+        } else {
+            boolean today = s.next != null && s.next.date.equals(s.today);
+            v.setTextViewText(R.id.label, today ? "오늘 경기" : "삼성 라이온즈");
+            v.setTextViewText(R.id.tag, s.tagText());
+            v.setTextViewText(R.id.hero, s.heroText());
+            v.setTextViewText(R.id.date, s.dateText());
+            v.setTextViewText(R.id.park, s.parkText());
+            v.setTextViewText(R.id.foot, s.next == null ? s.recordText() : s.footText());
+        }
+
+        Intent open = new Intent(app, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(app, 0, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        manager.updateAppWidget(ids, v);
+    }
+}

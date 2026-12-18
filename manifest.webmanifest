@@ -1,0 +1,17 @@
+{
+  "name": "2027 삼성라이온즈 경기 일정",
+  "short_name": "삼성 일정",
+  "description": "삼성 라이온즈 2027 KBO 정규시즌 경기 일정과 결과",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#074ca1",
+  "theme_color": "#074ca1",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

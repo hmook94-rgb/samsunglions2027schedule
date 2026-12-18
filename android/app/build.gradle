@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 앱이 여는 주소. GitHub에서 빌드할 때 저장소 주소로 자동으로 채워집니다.
+def appUrl = project.findProperty('appUrl') ?: 'https://example.github.io/samsung-2027/'
+if (!appUrl.endsWith('/')) appUrl = appUrl + '/'
+
+android {
+    namespace 'kr.samsung2027.schedule'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'kr.samsung2027.schedule'
+        minSdk 26
+        targetSdk 34
+        versionCode((project.findProperty('versionCode') ?: '1') as int)
+        versionName "1." + ((project.findProperty('versionCode') ?: '1') as String)
+        buildConfigField 'String', 'APP_URL', "\"${appUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // 직접 설치(APK 공유)용 서명 키. 같은 키로 서명해야 새 버전을 덮어 설치할 수 있습니다.
+    signingConfigs {
+        sideload {
+            storeFile file('sideload.jks')
+            storePassword 'samsung2027'
+            keyAlias 'sideload'
+            keyPassword 'samsung2027'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.sideload
+        }
+        debug {
+            signingConfig signingConfigs.sideload
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

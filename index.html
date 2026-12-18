@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 삼성라이온즈 경기 일정</title>
+<meta name="description" content="삼성 라이온즈 2027 KBO 정규시즌 경기 일정 달력과 경기 결과">
+<meta name="theme-color" content="#074ca1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1522);--card:light-dark(#fff,#162235);--ink:light-dark(#0d1b33,#e6ecf5);--muted:light-dark(#5d6b80,#93a1b6);--line:light-dark(#d9e0ea,#26344a);
+--home:#074ca1;--homeNum:#ffd23f;--away:#d4ecfb;--awayNum:#0a2c63;--off:light-dark(#f7f9fc,#111c2c);--today:#ff5a36;--win:#0a8f4e;--lose:#d6242d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;letter-spacing:-.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+.top{background:var(--home);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 18px 18px}
+.top .in{max-width:1180px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,44px);line-height:1.1;margin:0 0 6px}
+.top .src{margin:0;opacity:.8;font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px}
+.stats b{font-size:24px;font-weight:800;margin-right:4px;font-variant-numeric:tabular-nums}
+.next{margin-top:14px;background:#ffffff1f;border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.next .k{font-size:13px;opacity:.85}
+.next .v{font-size:18px;font-weight:800}
+.next .d{color:var(--homeNum);font-weight:800}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:9px 15px;border-radius:999px;font-size:14px;font-weight:700}
+nav a.cur{background:var(--home);border-color:var(--home);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:10px 14px 30px}
+section{margin:20px 0 28px;scroll-margin-top:64px}
+section h2{font-size:24px;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+section h2 small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:12px;font-weight:700;text-align:center;color:var(--muted);padding:4px 0}
+.dow.sun{color:#e0453a}.dow.sat{color:#2f6fd6}
+.c{min-height:120px;border-radius:9px;background:var(--off);padding:6px 7px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);position:relative}
+.c.empty{background:transparent;border:0}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.n{font-size:18px;font-weight:800;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.ha{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;line-height:1.2;white-space:nowrap}.ha .s{display:none}
+.c.home{background:var(--home);border-color:var(--home);color:#fff}.c.home .n{color:var(--homeNum)}.c.home .ha{background:#fff;color:var(--home)}
+.c.away{background:var(--away);border-color:#a9d6f5;color:#0d1b33}.c.away .n{color:var(--awayNum)}.c.away .ha{background:#0a2c63;color:#fff}
+.c.today{outline:3px solid var(--today);outline-offset:-1px}
+.c.today{padding-bottom:14px}.c.today::after{content:"오늘";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:var(--today);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;white-space:nowrap;line-height:1.4}
+.op{display:flex;align-items:center;gap:6px;margin-top:2px}
+.bd{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;border:2px solid #fff;letter-spacing:-.4px}
+.on{font-weight:700;font-size:14px}
+.st{font-size:12px;opacity:.88;margin-top:auto;line-height:1.3}
+.res{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.res i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:4px;color:#fff}
+.res i.W{background:var(--win)}.res i.L{background:var(--lose)}.res i.D{background:#6b7280}
+.cx{font-size:11px;font-weight:700;opacity:.9}
+.c.past{opacity:.92}
+.dh{font-size:11px;font-weight:700;opacity:.9}
+.brk{background:repeating-linear-gradient(135deg,var(--off),var(--off) 6px,transparent 6px,transparent 12px)}
+.brk .t{font-size:11px;color:var(--muted);font-weight:700}
+@media(max-width:700px){.c{min-height:96px;padding:4px}.n{font-size:14px}.ha{font-size:9px;padding:1px 4px}.ha .l{display:none}.ha .s{display:inline}.bd{width:24px;height:24px;font-size:8px;border-width:1.5px}.on{display:none}.st{font-size:10px}.st .tm{display:block}.res{font-size:11px;flex-wrap:wrap;gap:2px}.res i{font-size:9px;padding:0 4px}section h2{font-size:20px}}
+footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 30px);font-size:12px;color:var(--muted);line-height:1.6}
+.msg{max-width:1180px;margin:10px auto 0;padding:0 14px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <h1>2027 삼성라이온즈 경기 일정</h1>
+  <p class="src" id="src">KBO 정규시즌 · 출처: KBO 공식 홈페이지</p>
+  <div class="stats" id="stats"></div>
+  <div class="next" id="next"></div>
+</div></div>
+<nav><div class="in" id="nav"></div></nav>
+<p class="msg" id="msg"></p>
+<main id="cal"></main>
+<footer>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 팀 배지는 각 팀 대표색으로 만든 표시이며 공식 엠블럼이 아닙니다.<br>· 경기 결과는 하루에 몇 번 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.</footer>
+<script>
+{
+const COLOR = { LG: "#c30452", 두산: "#131230", SSG: "#ce0e2d", KT: "#1a1a1a", KIA: "#ea0029", 롯데: "#041e42", NC: "#315288", 한화: "#ff6600", 키움: "#820024", 삼성: "#074ca1" };
+const PARK = { 잠실: "잠실야구장", 대구: "라이온즈 파크", 문학: "랜더스필드", 광주: "챔피언스필드", 수원: "KT 위즈파크", 사직: "사직야구장", 창원: "NC파크", 대전: "한화생명 볼파크", 고척: "고척스카이돔", 포항: "포항야구장", 울산: "문수야구장", 청주: "청주야구장" };
+const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const $ = id => document.getElementById(id);
+const p2 = n => String(n).padStart(2, "0");
+const now = new Date(), todayKey = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
+const dayNum = key => Date.UTC(+key.slice(0, 4), +key.slice(5, 7) - 1, +key.slice(8, 10)) / 864e5;
+
+function render(data) {
+  const games = (data?.games ?? []).slice().sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  if (!games.length) { $("msg").textContent = "일정을 불러오지 못했습니다. 인터넷에 연결한 뒤 다시 열어 주세요."; return; }
+  const year = data.season ?? +games[0].date.slice(0, 4);
+  const byDate = {}; games.forEach(g => (byDate[g.date] ??= []).push(g));
+  const played = games.filter(g => g.result), W = played.filter(g => g.result.w === "승").length, L = played.filter(g => g.result.w === "패").length, D = played.length - W - L;
+  const homeN = games.filter(g => g.home).length;
+  $("stats").innerHTML = played.length
+    ? `${data.standing?.rank && data.standing.date?.startsWith(String(year)) ? `<span><b>${data.standing.rank}</b>위${data.standing.gb && data.standing.gb !== "0" ? ` <small style="opacity:.8">(1위와 ${esc(data.standing.gb)}경기 차)</small>` : ""}</span>` : ""}<span><b>${W}</b>승</span><span><b>${L}</b>패</span>${D ? `<span><b>${D}</b>무</span>` : ""}<span><b>${(W + L ? W / (W + L) : 0).toFixed(3).replace(/^0/, "")}</b>승률</span>`
+    : `<span><b>${games.length}</b>경기 편성</span><span><b>${homeN}</b>홈</span><span><b>${games.length - homeN}</b>원정</span>`;
+  const next = games.find(g => g.date >= todayKey && !g.result && !g.note), last = played[played.length - 1];
+  const md = k => `${+k.slice(5, 7)}.${+k.slice(8, 10)}(${DOW[new Date(dayNum(k) * 864e5).getUTCDay()]})`;
+  let nx = "";
+  if (next) { const dd = dayNum(next.date) - dayNum(todayKey); nx += `<span class="k">다음 경기</span><span class="v">${md(next.date)} ${esc(next.time)} vs ${esc(next.op)}</span><span class="k">${esc(next.park)} · ${next.home ? "홈" : "원정"} · <span class="d">${dd === 0 ? "오늘" : dd === 1 ? "내일" : "D-" + dd}</span></span>`; }
+  else nx += `<span class="v">남은 경기가 없습니다</span>`;
+  if (last) nx += `<span class="k" style="flex-basis:100%">지난 경기 ${md(last.date)} vs ${esc(last.op)} ${last.result.my}:${last.result.op} ${esc(last.result.w)}</span>`;
+  $("next").innerHTML = nx;
+  if (data.updated) $("src").textContent = `KBO 정규시즌 · 출처: KBO 공식 홈페이지 · ${new Date(data.updated).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} 기준`;
+
+  const months = [...new Set(games.map(g => +g.date.slice(5, 7)))].sort((a, b) => a - b);
+  const curM = now.getFullYear() === year ? now.getMonth() + 1 : null;
+  $("nav").innerHTML = months.map(m => `<a href="#m${m}" class="${m === curM ? "cur" : ""}">${m}월</a>`).join("");
+  $("cal").innerHTML = months.map(m => {
+    const first = new Date(year, m - 1, 1).getDay(), days = new Date(year, m, 0).getDate();
+    let cells = "", mh = 0, ma = 0, mw = 0, ml = 0;
+    for (let i = 0; i < first; i++) cells += `<div class="c empty"></div>`;
+    for (let d = 1; d <= days; d++) {
+      const key = `${year}-${p2(m)}-${p2(d)}`, list = byDate[key], isToday = key === todayKey;
+      if (!list) { const brk = m === 7 && d >= 2 && d <= 7 && year === 2027; cells += `<div class="c${brk ? " brk" : ""}${isToday ? " today" : ""}"><span class="n">${d}</span>${brk ? `<span class="t">${d === 3 ? "올스타전" : "올스타 휴식기"}</span>` : ""}</div>`; continue; }
+      const g = list[0]; g.home ? mh++ : ma++;
+      list.forEach(x => { if (x.result?.w === "승") mw++; else if (x.result?.w === "패") ml++; });
+      const res = list.filter(x => x.result).map(x => `<span class="res">${x.result.my}:${x.result.op} <i class="${x.result.w === "승" ? "W" : x.result.w === "패" ? "L" : "D"}">${esc(x.result.w)}</i></span>`).join("");
+      const notes = list.filter(x => x.note && !x.result).map(x => `<span class="cx">${esc(x.note)}</span>`).join("");
+      cells += `<div class="c ${g.home ? "home" : "away"}${isToday ? " today" : ""}${key < todayKey ? " past" : ""}">
+        <div class="ch"><span class="n">${d}</span><span class="ha">${g.home ? "홈" : `<span class="l">원정</span><span class="s">원</span>`}</span></div>
+        <div class="op"><span class="bd" style="background:${COLOR[g.op] ?? "#555"}">${esc(g.op)}</span><span class="on">vs ${esc(g.op)}</span></div>
+        ${res || notes}${list.length > 1 ? `<span class="dh">더블헤더 ${list.length}경기</span>` : ""}
+        <div class="st"><b>${esc(PARK[g.park] ?? g.park)}</b> <span class="tm">${esc(list.map(x => x.time).join(" / "))}</span></div></div>`;
+    }
+    const rec = mw + ml ? ` · ${mw}승 ${ml}패` : "";
+    return `<section id="m${m}"><h2>${m}월 <small>${mh + ma}경기 · 홈 ${mh} · 원정 ${ma}${rec}</small></h2><div class="grid">${DOW.map((w, i) => `<div class="dow ${i === 0 ? "sun" : i === 6 ? "sat" : ""}">${w}</div>`).join("")}${cells}</div></section>`;
+  }).join("");
+  if (curM && months.includes(curM) && !location.hash) setTimeout(() => document.getElementById("m" + curM)?.scrollIntoView({ behavior: "instant", block: "start" }), 0);
+}
+
+async function start() {
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem("games") || "null"); } catch {}
+  if (cached) render(cached);
+  try {
+    const r = await fetch("data/games.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    try { localStorage.setItem("games", JSON.stringify(data)); } catch {}
+    render(data);
+    $("msg").textContent = "";
+  } catch {
+    if (!cached) render(null); else $("msg").textContent = "오프라인입니다. 마지막으로 받은 일정을 보여줍니다.";
+  }
+}
+start();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
