@@ -1,93 +1,89 @@
-// KBO 공식 홈페이지에서 삼성 라이온즈의 일정과 결과를 받아 data/games.json 에 저장합니다.
-// GitHub Actions 가 하루에 몇 번 실행합니다. 직접 실행: node scripts/update.mjs
+// 다음(Daum) 스포츠에서 삼성 라이온즈의 일정·결과·순위를 받아 data/games.json 에 저장합니다.
+// GitHub Actions 가 하루 여러 번 실행합니다. 직접 실행: node scripts/update.mjs
+// (KBO 공식 홈페이지의 데이터 주소는 KBO 화면 밖에서 온 요청을 막아서, 다음 스포츠를 씁니다.)
 import { readFile, writeFile } from "node:fs/promises";
 
-const TEAM = "삼성", CODE = "SS", SEASON = Number(process.env.SEASON ?? 2027);
-const URL_BASE = "https://www.koreabaseball.com/ws/Schedule.asmx/GetScheduleList";
+const TEAM = "삼성", SEASON = Number(process.env.SEASON ?? 2027);
+const API = "https://sports.daum.net/api/arms";
 const OUT = new URL("../data/games.json", import.meta.url);
 
-const strip = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+// 구장 이름 → 짧은 이름 (달력·위젯에서 쓰는 이름)
+export function parkOf(field = "") {
+  const f = field.replace(/\s/g, "");
+  const map = [["잠실", "잠실"], ["대구", "대구"], ["랜더스", "문학"], ["인천", "문학"], ["문학", "문학"], ["챔피언스", "광주"], ["광주", "광주"], ["수원", "수원"], ["위즈파크", "수원"], ["사직", "사직"], ["창원", "창원"], ["NC파크", "창원"], ["대전", "대전"], ["한화생명", "대전"], ["고척", "고척"], ["포항", "포항"], ["울산", "울산"], ["청주", "청주"]];
+  for (const [k, v] of map) if (f.includes(k)) return v;
+  return field.split(" ")[0] || field;
+}
 
-export function parseMonth(json, year) {
+const hhmm = t => (t && t.length >= 4 ? `${t.slice(0, 2)}:${t.slice(2, 4)}` : t || "");
+
+// 다음 스포츠 일정 한 덩어리 → 앱 형식 경기 목록 (삼성 경기만)
+export function parseSchedule(json) {
   const out = [];
-  let date = null;
-  for (const { row } of json.rows ?? []) {
-    let cells = row;
-    if (cells[0]?.Class === "day") {
-      const m = strip(cells[0].Text).match(/^(\d+)\.(\d+)/);
-      if (m) date = `${year}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
-      cells = cells.slice(1);
+  for (const list of Object.values(json?.document?.schedule ?? {})) {
+    for (const g of list) {
+      if (g.homeTeamName !== TEAM && g.awayTeamName !== TEAM) continue;
+      if (g.gameType?.gameTypeId && g.gameType.gameTypeId !== 2) continue; // 정규시즌만 (시범경기·포스트시즌 제외)
+      const home = g.homeTeamName === TEAM, d = g.startDate;
+      const status = String(g.gameStatus || "").toUpperCase();
+      let result = null;
+      if (status === "END" && g.homeResult !== undefined && g.homeResult !== null && g.homeResult !== "") {
+        const my = Number(home ? g.homeResult : g.awayResult), op = Number(home ? g.awayResult : g.homeResult);
+        result = { my, op, w: my > op ? "승" : my < op ? "패" : "무" };
+      }
+      out.push({
+        date: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`,
+        time: hhmm(g.startTime),
+        home,
+        op: home ? g.awayTeamName : g.homeTeamName,
+        park: parkOf(g.fieldName),
+        result,
+        note: status === "CANCEL" ? "경기취소" : status === "SUSPENDED" ? "서스펜디드" : "",
+        tv: g.op?.broadcast ?? "",
+        daumId: g.gameId,
+        myStarter: (home ? g.homeStartPitcher : g.awayStartPitcher) || "",
+        opStarter: (home ? g.awayStartPitcher : g.homeStartPitcher) || "",
+      });
     }
-    const play = cells.find(c => c.Class === "play");
-    const m = play && String(play.Text).match(/^<span>([^<]*)<\/span><em>(.*)<\/em><span>([^<]*)<\/span>$/);
-    if (!m || !date) continue;
-    const away = m[1].trim(), home = m[3].trim();
-    if (away !== TEAM && home !== TEAM) continue;
-    const scores = [...m[2].matchAll(/<span class="\w+">(\d+)<\/span>/g)].map(x => Number(x[1]));
-    const isHome = home === TEAM;
-    let result = null;
-    if (scores.length === 2) {
-      const my = isHome ? scores[1] : scores[0], op = isHome ? scores[0] : scores[1];
-      result = { my, op, w: my > op ? "승" : my < op ? "패" : "무" };
-    }
-    const note = strip(cells[7]?.Text);
-    out.push({
-      date,
-      time: strip(cells[0]?.Text),
-      home: isHome,
-      op: isHome ? away : home,
-      park: strip(cells[6]?.Text),
-      result,
-      note: note && note !== "-" ? note : "",
-    });
   }
   return out;
 }
 
-// 팀 순위 표(TeamRankDaily)에서 우리 팀 줄을 찾습니다. 표의 날짜가 이번 시즌이 아니면(개막 전) null.
-export function parseStanding(html, season, team = TEAM) {
-  const date = (html.match(/lblSearchDateTitle"[^>]*>(\d{4})\.(\d{2})\.(\d{2})</) ?? []).slice(1);
-  if (date.length !== 3 || Number(date[0]) !== season) return null;
-  const table = html.slice(html.indexOf('class="tData"'));
-  const body = table.slice(0, table.indexOf("</table>"));
-  for (const tr of body.split("<tr").slice(1)) {
-    const td = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => strip(m[1]));
-    if (td[1] !== team) continue;
-    return { rank: Number(td[0]), games: Number(td[2]), w: Number(td[3]), l: Number(td[4]), d: Number(td[5]), pct: td[6], gb: td[7], streak: td[9], date: date.join("-") };
-  }
-  return null;
+export function parseRank(json, season) {
+  const t = (json?.document?.list ?? []).find(x => x.cpTeamId === "SS" || x.shortNameKo === TEAM);
+  if (!t?.rank?.rank) return null;
+  const r = t.rank;
+  return { rank: r.rank, games: r.game, w: r.win, l: r.loss, d: r.draw, pct: String(r.wpct ?? ""), gb: String(r.gb ?? "").replace(/\.0$/, ""), streak: r.streak ?? "", date: `${season}` };
+}
+
+async function get(url) {
+  const r = await fetch(url, { headers: { "User-Agent": "samsung-schedule-app/1.0", "Accept": "application/json" } });
+  const text = await r.text();
+  if (!r.ok || !text.trimStart().startsWith("{")) throw new Error(`HTTP ${r.status}: ${text.slice(0, 120)}`);
+  return JSON.parse(text);
 }
 
 async function main() {
   const games = [];
-  for (let month = 3; month <= 11; month++) {
-    // KBO 일정 페이지가 쓰는 것과 같은 방식(POST, 폼 형식)으로 요청합니다.
-    const body = `leId=1&srIdList=${encodeURIComponent("0,9,6")}&seasonId=${SEASON}&gameMonth=${String(month).padStart(2, "0")}&teamId=${CODE}`;
-    const r = await fetch(URL_BASE, { method: "POST", body, headers: { "User-Agent": "Mozilla/5.0 (samsung-schedule-app)", "Accept": "application/json, text/javascript, */*", "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest" } });
-    const text = await r.text();
-    if (!r.ok || !text.trimStart().startsWith("{")) throw new Error(`KBO ${month}월: HTTP ${r.status}, ${r.headers.get("content-type")}, ${r.url}\n제목: ${(text.match(/<title>([\s\S]*?)<\/title>/i) ?? [])[1]?.trim()}\n본문: ${text.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 400)}`);
-    games.push(...parseMonth(JSON.parse(text), SEASON));
+  for (let m = 3; m <= 11; m++) {
+    const from = `${SEASON}${String(m).padStart(2, "0")}01`, to = `${SEASON}${String(m).padStart(2, "0")}${new Date(SEASON, m, 0).getDate()}`;
+    games.push(...parseSchedule(await get(`${API}/SPORTS_SCHEDULE?leagueCode=kbo&fromDate=${from}&toDate=${to}&seasonKey=${SEASON}`)));
   }
-  if (games.length < 100) throw new Error(`경기가 ${games.length}개뿐이라 저장하지 않습니다 (KBO 응답 형식이 바뀌었을 수 있음)`);
+  if (games.length < 100) throw new Error(`삼성 경기가 ${games.length}개뿐이라 저장하지 않습니다 (데이터 형식이 바뀌었을 수 있음)`);
   games.sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 
-  // 순위: 첫 경기 결과가 나온 뒤부터. 실패해도 일정·결과 저장은 계속합니다.
   let standing = null;
   if (games.some(g => g.result)) {
-    try {
-      const r = await fetch("https://www.koreabaseball.com/Record/TeamRank/TeamRankDaily.aspx", { headers: { "User-Agent": "Mozilla/5.0 (samsung-schedule-app)" } });
-      if (r.ok) standing = parseStanding(await r.text(), SEASON);
-    } catch (e) { console.error("순위 받기 실패: " + e.message); }
+    try { standing = parseRank(await get(`${API}/SPORTS_TEAM_RANK?leagueCode=kbo&seasonKey=${SEASON}`), SEASON); }
+    catch (e) { console.error("순위 받기 실패: " + e.message); }
   }
 
   let old = null;
   try { old = JSON.parse(await readFile(OUT, "utf8")); } catch {}
-  if (!standing && old?.standing && old.season === SEASON) standing = old.standing; // 순위를 못 받으면 지난 순위 유지
+  if (!standing && old?.standing && old.season === SEASON) standing = old.standing;
   if (old && JSON.stringify(old.games) === JSON.stringify(games) && JSON.stringify(old.standing ?? null) === JSON.stringify(standing)) { console.log("변경 없음"); return; }
-  await writeFile(OUT, JSON.stringify({ team: TEAM, season: SEASON, updated: new Date().toISOString(), standing, games }, null, 1) + "\n");
+  await writeFile(OUT, JSON.stringify({ team: TEAM, season: SEASON, source: "다음 스포츠", updated: new Date().toISOString(), standing, games }, null, 1) + "\n");
   console.log(`저장: ${games.length}경기, 결과 ${games.filter(g => g.result).length}경기, 순위 ${standing ? standing.rank + "위" : "없음"}`);
 }
 
-// KBO는 해외 서버(GitHub)의 접속에 에러 페이지를 보내는 경우가 많습니다. 그때는 실패로 두지 않고 넘어갑니다.
-// (결과·순위는 안드로이드 앱이 휴대폰에서 직접 받아옵니다.)
-if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.warn("이번에는 KBO 데이터를 받지 못했습니다: " + e.message.split("\n")[0]); });
+if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.error(e.message); process.exit(1); });

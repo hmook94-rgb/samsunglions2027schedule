@@ -184,14 +184,16 @@ async function renderMine() {
   const keys = Object.keys(attend).filter(k => GAMES[k]).sort();
   const res = k => GAMES[k].result;
   const W = keys.filter(k => res(k)?.w === "승").length, L = keys.filter(k => res(k)?.w === "패").length, D = keys.filter(k => res(k)?.w === "무").length;
-  const plan = keys.filter(k => !res(k) && !GAMES[k].note && k.slice(0, 10) >= todayKey).length;
+  const plan = keys.filter(k => !res(k) && !GAMES[k].note && k.slice(0, 10) > todayKey).length;
   let h = `<div class="box"><h2>★ 나의 직관 기록 <small>${keys.length ? keys.length + "경기" : "아직 없음"}</small></h2>`;
   if (!keys.length) h += `<p class="hint">달력에서 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있어요.</p>`;
   else {
     h += `<div class="sum"><span><b>${W}</b>승</span><span><b>${L}</b>패</span>${D ? `<span><b>${D}</b>무</span>` : ""}<span><b>${W + L ? (W / (W + L)).toFixed(3).replace(/^0/, "") : "-"}</b>직관 승률</span>${plan ? `<span><b>${plan}</b>예정</span>` : ""}</div><div class="list">`;
     h += keys.slice().reverse().map(k => {
       const g = GAMES[k], a = attend[k], r = g.result;
-      const [cls, lab] = r ? [r.w === "승" ? "W" : r.w === "패" ? "L" : "D", `${r.my}:${r.op} ${r.w}`] : ["P", g.note || "예정"];
+      const day = g.date;   // 표시는 오늘 날짜 기준: 지난 경기는 결과, 오늘은 "오늘", 이후는 "예정"
+      const [cls, lab] = r ? [r.w === "승" ? "W" : r.w === "패" ? "L" : "D", `${r.my}:${r.op} ${r.w}`]
+        : g.note ? ["P", g.note] : day > todayKey ? ["P", "예정"] : day === todayKey ? ["P", "오늘"] : ["P", "결과 대기"];
       return `<button class="it" data-k="${esc(k)}"><img class="th" data-th="${esc(k)}" alt=""><span class="tx"><span class="t1">${mdk(g.date)} vs ${esc(g.op)}</span><br><span class="t2">${esc(PARK[g.park] ?? g.park)} · ${g.home ? "홈" : "원정"}${a.memo ? " · " + esc(a.memo) : ""}</span></span><span class="rw ${cls}">${esc(lab)}</span></button>`;
     }).join("") + `</div>`;
   }
@@ -228,11 +230,11 @@ if (window.SamsungApp?.testNotify) $("tinyTest").hidden = false;
 async function openSheet(k) {
   const g = GAMES[k]; if (!g) return;
   cur = k; armed = false;
-  const a = attend[k], future = k.slice(0, 10) > todayKey;
+  const a = attend[k];
   openPanel(`<h3>${mdk(g.date)} vs ${esc(g.op)}</h3>
     <div class="meta">${esc(PARK[g.park] ?? g.park)} · ${g.home ? "홈" : "원정"} · ${esc(g.time)}${g.result ? ` · ${g.result.my}:${g.result.op} ${esc(g.result.w)}` : g.note ? " · " + esc(g.note) : ""}</div>
     ${(() => { const lu = appLineup(g.date); return lu ? lineupHtml(lu) : ""; })()}
-    <label class="ck"><input type="checkbox" id="attCk" ${a ? "checked" : ""}> ${future ? "직관 예정이에요" : "직관했어요"}</label>
+    <label class="ck"><input type="checkbox" id="attCk" ${a ? "checked" : ""}> 직관</label>
     <div class="fl">메모 (좌석, 같이 간 사람, 한 줄 후기 등)</div>
     <textarea id="attMemo" placeholder="예) 3루 블루존 12열, 친구랑">${esc(a?.memo ?? "")}</textarea>
     <div class="fl">사진</div><div class="ph" id="ph"></div>
