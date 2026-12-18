@@ -62,7 +62,7 @@ async function main() {
   const games = [];
   for (let month = 3; month <= 11; month++) {
     const url = `${URL_BASE}?leId=1&srIdList=0,9,6&seasonId=${SEASON}&gameMonth=${String(month).padStart(2, "0")}&teamId=${CODE}`;
-    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (samsung-schedule-app)", "Accept": "application/json" } });
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (samsung-schedule-app)", "Accept": "*/*" } });
     if (!r.ok) throw new Error(`KBO ${month}월: HTTP ${r.status}`);
     games.push(...parseMonth(await r.json(), SEASON));
   }
