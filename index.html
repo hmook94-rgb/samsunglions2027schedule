@@ -54,6 +54,9 @@ section h2 small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-si
 .c.today{padding-bottom:14px}.c.today::after{content:"오늘";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:var(--today);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;white-space:nowrap;line-height:1.4}
 .op{display:flex;align-items:center;gap:6px;margin-top:2px}
 .bd{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;border:2px solid #fff;letter-spacing:-.4px}
+.lg{flex:none;width:42px;height:42px;border-radius:9px;background:#fff;padding:2px;object-fit:contain;box-shadow:0 1px 3px #0003}
+.c.away .lg{box-shadow:0 0 0 1px #a9d6f5}
+.top .hd{display:flex;gap:14px;align-items:center}.top .me{width:72px;height:72px;flex:none;background:#fff;border-radius:16px;padding:5px}
 .on{font-weight:700;font-size:14px}
 .st{font-size:12px;opacity:.88;margin-top:auto;line-height:1.3}
 .res{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
@@ -64,27 +67,28 @@ section h2 small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-si
 .dh{font-size:11px;font-weight:700;opacity:.9}
 .brk{background:repeating-linear-gradient(135deg,var(--off),var(--off) 6px,transparent 6px,transparent 12px)}
 .brk .t{font-size:11px;color:var(--muted);font-weight:700}
-@media(max-width:700px){.c{min-height:96px;padding:4px}.n{font-size:14px}.ha{font-size:9px;padding:1px 4px}.ha .l{display:none}.ha .s{display:inline}.bd{width:24px;height:24px;font-size:8px;border-width:1.5px}.on{display:none}.st{font-size:10px}.st .tm{display:block}.res{font-size:11px;flex-wrap:wrap;gap:2px}.res i{font-size:9px;padding:0 4px}section h2{font-size:20px}}
+@media(max-width:700px){.c{min-height:96px;padding:4px}.n{font-size:14px}.ha{font-size:9px;padding:1px 4px}.ha .l{display:none}.ha .s{display:inline}.bd{width:24px;height:24px;font-size:8px;border-width:1.5px}.lg{width:30px;height:30px;border-radius:6px;padding:1px}.top .me{width:52px;height:52px;border-radius:12px}.on{display:none}.st{font-size:10px}.st .tm{display:block}.res{font-size:11px;flex-wrap:wrap;gap:2px}.res i{font-size:9px;padding:0 4px}section h2{font-size:20px}}
 footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 30px);font-size:12px;color:var(--muted);line-height:1.6}
 .msg{max-width:1180px;margin:10px auto 0;padding:0 14px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="top"><div class="in">
-  <h1>2027 삼성라이온즈 경기 일정</h1>
-  <p class="src" id="src">KBO 정규시즌 · 출처: KBO 공식 홈페이지</p>
+  <div class="hd"><img class="me" src="logos/samsung.png" alt="삼성 라이온즈"><div><h1>2027 삼성라이온즈 경기 일정</h1>
+  <p class="src" id="src">KBO 정규시즌 · 출처: KBO 공식 홈페이지</p></div></div>
   <div class="stats" id="stats"></div>
   <div class="next" id="next"></div>
 </div></div>
 <nav><div class="in" id="nav"></div></nav>
 <p class="msg" id="msg"></p>
 <main id="cal"></main>
-<footer>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 팀 배지는 각 팀 대표색으로 만든 표시이며 공식 엠블럼이 아닙니다.<br>· 경기 결과는 하루에 몇 번 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.</footer>
+<footer>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 구단 엠블럼은 각 구단의 상표입니다. 개인·지인 사용 용도입니다.<br>· 경기 결과는 하루에 몇 번 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.</footer>
 <script>
 {
 const COLOR = { LG: "#c30452", 두산: "#131230", SSG: "#ce0e2d", KT: "#1a1a1a", KIA: "#ea0029", 롯데: "#041e42", NC: "#315288", 한화: "#ff6600", 키움: "#820024", 삼성: "#074ca1" };
 const PARK = { 잠실: "잠실야구장", 대구: "라이온즈 파크", 문학: "랜더스필드", 광주: "챔피언스필드", 수원: "KT 위즈파크", 사직: "사직야구장", 창원: "NC파크", 대전: "한화생명 볼파크", 고척: "고척스카이돔", 포항: "포항야구장", 울산: "문수야구장", 청주: "청주야구장" };
 const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+const LOGO = { LG: "lg", 두산: "doosan", SSG: "ssg", KT: "kt", KIA: "kia", 롯데: "lotte", NC: "nc", 한화: "hanwha", 키움: "kiwoom", 삼성: "samsung" };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const $ = id => document.getElementById(id);
 const p2 = n => String(n).padStart(2, "0");
@@ -126,7 +130,7 @@ function render(data) {
       const notes = list.filter(x => x.note && !x.result).map(x => `<span class="cx">${esc(x.note)}</span>`).join("");
       cells += `<div class="c ${g.home ? "home" : "away"}${isToday ? " today" : ""}${key < todayKey ? " past" : ""}">
         <div class="ch"><span class="n">${d}</span><span class="ha">${g.home ? "홈" : `<span class="l">원정</span><span class="s">원</span>`}</span></div>
-        <div class="op"><span class="bd" style="background:${COLOR[g.op] ?? "#555"}">${esc(g.op)}</span><span class="on">vs ${esc(g.op)}</span></div>
+        <div class="op">${LOGO[g.op] ? `<img class="lg" src="logos/${LOGO[g.op]}.png" alt="${esc(g.op)}" loading="lazy">` : `<span class="bd" style="background:${COLOR[g.op] ?? "#555"}">${esc(g.op)}</span>`}<span class="on">vs ${esc(g.op)}</span></div>
         ${res || notes}${list.length > 1 ? `<span class="dh">더블헤더 ${list.length}경기</span>` : ""}
         <div class="st"><b>${esc(PARK[g.park] ?? g.park)}</b> <span class="tm">${esc(list.map(x => x.time).join(" / "))}</span></div></div>`;
     }
