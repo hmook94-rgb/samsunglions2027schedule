@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.BitmapFactory;
 
 /** 휴대폰 알림: 라인업 발표, 경기 시간 변경·취소. 같은 내용은 한 번만 보냅니다. */
 public final class Notifier {
@@ -50,7 +51,8 @@ public final class Notifier {
         PendingIntent pi = PendingIntent.getActivity(c, id, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String first = text.contains("\n") ? text.substring(0, text.indexOf('\n')) : text;
         Notification n = new Notification.Builder(c, channel)
-                .setSmallIcon(R.drawable.ic_stat_ball)
+                .setSmallIcon(R.drawable.ic_stat_sl)                 // 상단 상태표시줄: SL 실루엣 (안드로이드는 흰색 한 가지로만 표시)
+                .setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.emblem_away))   // 알림 안: 컬러 SL 엠블럼
                 .setColor(0xFF074CA1)
                 .setContentTitle(title)
                 .setContentText(first)
