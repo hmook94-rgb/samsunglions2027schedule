@@ -116,6 +116,12 @@ public final class Summary {
         return (rank > 0 ? rank + "위 · " : "") + wins + "승 " + losses + "패" + (draws > 0 ? " " + draws + "무" : "");
     }
 
+    /** 한 줄 위젯용 짧은 문구: "3위 · 12승 8패" 또는 "개막 D-92" */
+    public String shortFoot() {
+        if (!seasonStarted) return footText();
+        return (rank > 0 ? rank + "위 · " : "") + wins + "승 " + losses + "패";
+    }
+
     public String footText() {
         if (!seasonStarted) {
             if (next == null) return "";

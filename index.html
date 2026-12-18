@@ -67,7 +67,47 @@ section h2 small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-si
 .dh{font-size:11px;font-weight:700;opacity:.9}
 .brk{background:repeating-linear-gradient(135deg,var(--off),var(--off) 6px,transparent 6px,transparent 12px)}
 .brk .t{font-size:11px;color:var(--muted);font-weight:700}
-@media(max-width:700px){.c{min-height:96px;padding:4px}.n{font-size:14px}.ha{font-size:9px;padding:1px 4px}.ha .l{display:none}.ha .s{display:inline}.bd{width:24px;height:24px;font-size:8px;border-width:1.5px}.lg{width:30px;height:30px;border-radius:6px;padding:1px}.top .me{width:52px;height:52px;border-radius:12px}.on{display:none}.st{font-size:10px}.st .tm{display:block}.res{font-size:11px;flex-wrap:wrap;gap:2px}.res i{font-size:9px;padding:0 4px}section h2{font-size:20px}}
+@media(max-width:700px){.c{min-height:96px;padding:4px}.n{font-size:14px}.ha{font-size:9px;padding:1px 4px}.ha .l{display:none}.ha .s{display:inline}.star{right:2px;bottom:2px;padding:0 4px;font-size:10px}.star .l{display:none}.star .s{display:inline}.bd{width:24px;height:24px;font-size:8px;border-width:1.5px}.lg{width:30px;height:30px;border-radius:6px;padding:1px}.top .me{width:52px;height:52px;border-radius:12px}.on{display:none}.st{font-size:10px}.st .tm{display:block}.res{font-size:11px;flex-wrap:wrap;gap:2px}.res i{font-size:9px;padding:0 4px}section h2{font-size:20px}}
+/* 직관 기록 */
+.c[data-k]{cursor:pointer}
+.c.att{box-shadow:inset 0 0 0 3px #ffd23f}
+.star{position:absolute;right:5px;bottom:4px;font-style:normal;font-size:11px;font-weight:800;background:#ffd23f;color:#0a2c63;padding:1px 6px;border-radius:99px}.star .s{display:none}
+.mine{max-width:1180px;margin:14px auto 0;padding:0 14px;scroll-margin-top:64px}
+.mine .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.mine h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mine h2 small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.mine .sum{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 10px}
+.mine .sum b{font-size:22px;font-weight:800;margin-right:3px;font-variant-numeric:tabular-nums}
+.mine .hint{font-size:13px;color:var(--muted);margin:4px 0}
+.mine .list{display:flex;flex-direction:column;gap:8px}
+.mine .it{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--off);border:1px solid var(--line);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.mine .it .th{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line)}
+.mine .it .tx{flex:1;min-width:0}
+.mine .it .t1{font-weight:700;font-size:15px}
+.mine .it .t2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%}
+.mine .it .rw{flex:none;font-weight:800;font-size:13px;padding:3px 8px;border-radius:6px;color:#fff}
+.rw.W{background:var(--win)}.rw.L{background:var(--lose)}.rw.D{background:#6b7280}.rw.P{background:#8a94a6}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
+.btn.pri{background:var(--home);border-color:var(--home);color:#fff}
+.btn.del{color:var(--lose)}
+.sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px)}
+.panel h3{margin:0 0 2px;font-size:20px;font-family:"IBM Plex Sans KR",sans-serif}
+.panel .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+.panel label.ck{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;padding:10px 0}
+.panel label.ck input{width:22px;height:22px}
+.panel textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--off);color:var(--ink)}
+.panel .fl{font-size:13px;color:var(--muted);margin:10px 0 4px}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.ph .p{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--line)}
+.ph .p img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .p button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.ph .add{aspect-ratio:1;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+.viewer{position:fixed;inset:0;z-index:30;background:#000e;display:flex;align-items:center;justify-content:center}
+.viewer[hidden]{display:none}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain}
 footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 30px);font-size:12px;color:var(--muted);line-height:1.6}
 .msg{max-width:1180px;margin:10px auto 0;padding:0 14px;font-size:13px;color:var(--muted)}
 </style>
@@ -81,8 +121,12 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bo
 </div></div>
 <nav><div class="in" id="nav"></div></nav>
 <p class="msg" id="msg"></p>
+<div class="mine" id="mine"></div>
 <main id="cal"></main>
-<footer>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 구단 엠블럼은 각 구단의 상표입니다. 개인·지인 사용 용도입니다.<br>· 경기 결과는 하루에 몇 번 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.</footer>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel"></div></div>
+<div class="viewer" id="viewer" hidden><img id="viewImg" alt="직관 사진"></div>
+<input type="file" id="pick" accept="image/*" multiple hidden>
+<footer>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있습니다. 기록과 사진은 이 휴대폰 안에만 저장됩니다.<br>· 구단 엠블럼은 각 구단의 상표입니다. 개인·지인 사용 용도입니다.<br>· 경기 결과는 하루에 몇 번 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.</footer>
 <script>
 {
 const COLOR = { LG: "#c30452", 두산: "#131230", SSG: "#ce0e2d", KT: "#1a1a1a", KIA: "#ea0029", 롯데: "#041e42", NC: "#315288", 한화: "#ff6600", 키움: "#820024", 삼성: "#074ca1" };
@@ -94,6 +138,138 @@ const $ = id => document.getElementById(id);
 const p2 = n => String(n).padStart(2, "0");
 const now = new Date(), todayKey = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
 const dayNum = key => Date.UTC(+key.slice(0, 4), +key.slice(5, 7) - 1, +key.slice(8, 10)) / 864e5;
+
+// ───────── 직관 기록: 메모는 localStorage, 사진은 IndexedDB (이 휴대폰 안에만 저장) ─────────
+let GAMES = {};
+const mdk = k => `${+k.slice(5, 7)}.${+k.slice(8, 10)}(${DOW[new Date(dayNum(k) * 864e5).getUTCDay()]})`;
+const AKEY = "attend";
+let attend = (() => { try { return JSON.parse(localStorage.getItem(AKEY) || "{}") || {}; } catch { return {}; } })();
+const saveAttend = () => { try { localStorage.setItem(AKEY, JSON.stringify(attend)); } catch {} };
+
+let dbp = null;
+const DB = () => dbp ??= new Promise((ok, no) => {
+  const r = indexedDB.open("samsung2027", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("photos", { keyPath: "id" }).createIndex("k", "k");
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => no(r.error);
+});
+const req = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const store = async mode => (await DB()).transaction("photos", mode).objectStore("photos");
+const photosOf = async k => (await req((await store("readonly")).index("k").getAll(k))).sort((a, b) => a.at - b.at);
+const addPhoto = async (k, blob) => req((await store("readwrite")).put({ id: k + "#" + Date.now() + Math.random().toString(36).slice(2, 7), k, blob, at: Date.now() }));
+const delPhoto = async id => req((await store("readwrite")).delete(id));
+
+// 사진은 긴 변 1600px, JPEG로 줄여서 저장합니다.
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const sc = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(ok => c.toBlob(b => ok(b || file), "image/jpeg", 0.82));
+  } catch { return file; } finally { URL.revokeObjectURL(url); }
+}
+let urls = [];
+const objUrl = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
+
+async function renderMine() {
+  const keys = Object.keys(attend).filter(k => GAMES[k]).sort();
+  const res = k => GAMES[k].result;
+  const W = keys.filter(k => res(k)?.w === "승").length, L = keys.filter(k => res(k)?.w === "패").length, D = keys.filter(k => res(k)?.w === "무").length;
+  const plan = keys.filter(k => !res(k) && !GAMES[k].note && k.slice(0, 10) >= todayKey).length;
+  let h = `<div class="box"><h2>★ 나의 직관 기록 <small>${keys.length ? keys.length + "경기" : "아직 없음"}</small></h2>`;
+  if (!keys.length) h += `<p class="hint">달력에서 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있어요.</p>`;
+  else {
+    h += `<div class="sum"><span><b>${W}</b>승</span><span><b>${L}</b>패</span>${D ? `<span><b>${D}</b>무</span>` : ""}<span><b>${W + L ? (W / (W + L)).toFixed(3).replace(/^0/, "") : "-"}</b>직관 승률</span>${plan ? `<span><b>${plan}</b>예정</span>` : ""}</div><div class="list">`;
+    h += keys.slice().reverse().map(k => {
+      const g = GAMES[k], a = attend[k], r = g.result;
+      const [cls, lab] = r ? [r.w === "승" ? "W" : r.w === "패" ? "L" : "D", `${r.my}:${r.op} ${r.w}`] : ["P", g.note || "예정"];
+      return `<button class="it" data-k="${esc(k)}"><img class="th" data-th="${esc(k)}" alt=""><span class="tx"><span class="t1">${mdk(g.date)} vs ${esc(g.op)}</span><br><span class="t2">${esc(PARK[g.park] ?? g.park)} · ${g.home ? "홈" : "원정"}${a.memo ? " · " + esc(a.memo) : ""}</span></span><span class="rw ${cls}">${esc(lab)}</span></button>`;
+    }).join("") + `</div>`;
+  }
+  h += `<div class="btns"><button class="btn" data-act="backup">기록 백업 · 복원</button></div></div>`;
+  $("mine").innerHTML = h;
+  for (const k of keys) {
+    try { const ps = await photosOf(k); const el = [...$("mine").querySelectorAll("[data-th]")].find(e => e.dataset.th === k); if (ps[0] && el) el.src = objUrl(ps[0].blob); } catch {}
+  }
+}
+
+let cur = null, armed = false;
+const hideSheet = () => { $("sheet").hidden = true; cur = null; armed = false; };
+const closeSheet = () => { if (history.state?.sheet) history.back(); else hideSheet(); };
+window.addEventListener("popstate", () => { if (!$("viewer").hidden) { $("viewer").hidden = true; return; } if (!$("sheet").hidden) hideSheet(); });
+const openPanel = html => { $("panel").innerHTML = html; if ($("sheet").hidden) { $("sheet").hidden = false; history.pushState({ sheet: 1 }, ""); } };
+
+async function openSheet(k) {
+  const g = GAMES[k]; if (!g) return;
+  cur = k; armed = false;
+  const a = attend[k], future = k.slice(0, 10) > todayKey;
+  openPanel(`<h3>${mdk(g.date)} vs ${esc(g.op)}</h3>
+    <div class="meta">${esc(PARK[g.park] ?? g.park)} · ${g.home ? "홈" : "원정"} · ${esc(g.time)}${g.result ? ` · ${g.result.my}:${g.result.op} ${esc(g.result.w)}` : g.note ? " · " + esc(g.note) : ""}</div>
+    <label class="ck"><input type="checkbox" id="attCk" ${a ? "checked" : ""}> ${future ? "직관 예정이에요" : "직관했어요"}</label>
+    <div class="fl">메모 (좌석, 같이 간 사람, 한 줄 후기 등)</div>
+    <textarea id="attMemo" placeholder="예) 3루 블루존 12열, 친구랑">${esc(a?.memo ?? "")}</textarea>
+    <div class="fl">사진</div><div class="ph" id="ph"></div>
+    <div class="btns"><button class="btn pri" data-act="save">저장</button><button class="btn" data-act="close">닫기</button>${a ? `<button class="btn del" data-act="remove">기록 삭제</button>` : ""}</div>`);
+  await drawPhotos();
+}
+async function drawPhotos() {
+  if (!cur) return;
+  let ps = [];
+  try { ps = await photosOf(cur); } catch {}
+  $("ph").innerHTML = ps.map(p => `<div class="p"><img src="${objUrl(p.blob)}" data-view alt="직관 사진"><button data-del="${esc(p.id)}" aria-label="사진 삭제">×</button></div>`).join("")
+    + `<label class="add" for="pick">＋<br>사진 추가</label>`;
+}
+const refresh = () => { urls.forEach(u => URL.revokeObjectURL(u)); urls = []; if (shown) render(shown); };
+
+async function removeRecord(k) {
+  delete attend[k]; saveAttend();
+  try { for (const p of await photosOf(k)) await delPhoto(p.id); } catch {}
+}
+
+$("pick").addEventListener("change", async e => {
+  const k = cur, files = [...e.target.files]; e.target.value = "";
+  if (!k || !files.length) return;
+  for (const f of files) { try { await addPhoto(k, await shrink(f)); } catch { $("msg").textContent = "사진을 저장하지 못했습니다. 저장 공간을 확인해 주세요."; } }
+  if (!attend[k]) { attend[k] = { memo: $("attMemo")?.value.trim() ?? "", at: Date.now() }; saveAttend(); const ck = $("attCk"); if (ck) ck.checked = true; }
+  await drawPhotos();
+});
+
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if (t.closest("#viewer")) { history.back(); return; }
+  const v = t.closest("[data-view]"); if (v) { $("viewImg").src = v.src; $("viewer").hidden = false; history.pushState({ viewer: 1 }, ""); return; }
+  const d = t.closest("[data-del]"); if (d) { await delPhoto(d.dataset.del).catch(() => {}); await drawPhotos(); return; }
+  const act = t.closest("[data-act]")?.dataset.act;
+  if (act === "close") return closeSheet();
+  if (act === "save" && cur) {
+    const on = $("attCk").checked, memo = $("attMemo").value.trim();
+    if (on) { attend[cur] = { memo, at: attend[cur]?.at ?? Date.now() }; saveAttend(); }
+    else if (attend[cur]) { await removeRecord(cur); }
+    closeSheet(); refresh(); return;
+  }
+  if (act === "remove" && cur) {
+    if (!armed) { armed = true; t.closest("[data-act]").textContent = "사진까지 지워져요. 한 번 더 누르면 삭제"; return; }
+    await removeRecord(cur); closeSheet(); refresh(); return;
+  }
+  if (act === "backup") {
+    openPanel(`<h3>직관 기록 백업 · 복원</h3>
+      <div class="meta">아래 글자를 복사해 메모장 등에 보관하세요. 다른 휴대폰에서는 붙여넣고 "불러오기"를 누르면 됩니다. 사진은 포함되지 않아요.</div>
+      <textarea id="bk" style="min-height:160px">${esc(JSON.stringify(attend))}</textarea>
+      <div class="btns"><button class="btn pri" data-act="copy">복사</button><button class="btn" data-act="restore">불러오기</button><button class="btn" data-act="close">닫기</button></div>`);
+    return;
+  }
+  if (act === "copy") { const ta = $("bk"); ta.select(); try { await navigator.clipboard.writeText(ta.value); t.textContent = "복사됨"; } catch { try { document.execCommand("copy"); t.textContent = "복사됨"; } catch { t.textContent = "글자를 길게 눌러 복사하세요"; } } return; }
+  if (act === "restore") {
+    try { const o = JSON.parse($("bk").value); if (!o || typeof o !== "object") throw 0; Object.assign(attend, o); saveAttend(); closeSheet(); refresh(); }
+    catch { t.textContent = "형식이 맞지 않아요"; }
+    return;
+  }
+  const c = t.closest("[data-k]");
+  if (c && !t.closest(".panel")) openSheet(c.dataset.k);
+});
 
 function render(data) {
   const games = (data?.games ?? []).slice().sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
@@ -116,7 +292,8 @@ function render(data) {
 
   const months = [...new Set(games.map(g => +g.date.slice(5, 7)))].sort((a, b) => a - b);
   const curM = now.getFullYear() === year ? now.getMonth() + 1 : null;
-  $("nav").innerHTML = months.map(m => `<a href="#m${m}" class="${m === curM ? "cur" : ""}">${m}월</a>`).join("");
+  $("nav").innerHTML = `<a href="#mine">★ 직관</a>` + months.map(m => `<a href="#m${m}" class="${m === curM ? "cur" : ""}">${m}월</a>`).join("");
+  GAMES = {}; games.forEach(x => { GAMES[x.date + "|" + x.time] = x; });
   $("cal").innerHTML = months.map(m => {
     const first = new Date(year, m - 1, 1).getDay(), days = new Date(year, m, 0).getDate();
     let cells = "", mh = 0, ma = 0, mw = 0, ml = 0;
@@ -128,7 +305,8 @@ function render(data) {
       list.forEach(x => { if (x.result?.w === "승") mw++; else if (x.result?.w === "패") ml++; });
       const res = list.filter(x => x.result).map(x => `<span class="res">${x.result.my}:${x.result.op} <i class="${x.result.w === "승" ? "W" : x.result.w === "패" ? "L" : "D"}">${esc(x.result.w)}</i></span>`).join("");
       const notes = list.filter(x => x.note && !x.result).map(x => `<span class="cx">${esc(x.note)}</span>`).join("");
-      cells += `<div class="c ${g.home ? "home" : "away"}${isToday ? " today" : ""}${key < todayKey ? " past" : ""}">
+      const gk = g.date + "|" + g.time, att = attend[gk];
+      cells += `<div class="c ${g.home ? "home" : "away"}${isToday ? " today" : ""}${key < todayKey ? " past" : ""}${att ? " att" : ""}" data-k="${esc(gk)}">${att ? `<i class="star"><span class="l">★ 직관</span><span class="s">★</span></i>` : ""}
         <div class="ch"><span class="n">${d}</span><span class="ha">${g.home ? "홈" : `<span class="l">원정</span><span class="s">원</span>`}</span></div>
         <div class="op">${LOGO[g.op] ? `<img class="lg" src="logos/${LOGO[g.op]}.png" alt="${esc(g.op)}" loading="lazy">` : `<span class="bd" style="background:${COLOR[g.op] ?? "#555"}">${esc(g.op)}</span>`}<span class="on">vs ${esc(g.op)}</span></div>
         ${res || notes}${list.length > 1 ? `<span class="dh">더블헤더 ${list.length}경기</span>` : ""}
@@ -137,6 +315,7 @@ function render(data) {
     const rec = mw + ml ? ` · ${mw}승 ${ml}패` : "";
     return `<section id="m${m}"><h2>${m}월 <small>${mh + ma}경기 · 홈 ${mh} · 원정 ${ma}${rec}</small></h2><div class="grid">${DOW.map((w, i) => `<div class="dow ${i === 0 ? "sun" : i === 6 ? "sat" : ""}">${w}</div>`).join("")}${cells}</div></section>`;
   }).join("");
+  renderMine();
   if (curM && months.includes(curM) && !location.hash) setTimeout(() => document.getElementById("m" + curM)?.scrollIntoView({ behavior: "instant", block: "start" }), 0);
 }
 

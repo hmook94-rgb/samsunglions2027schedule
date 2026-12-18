@@ -140,42 +140,58 @@ public class GamesWidget extends AppWidgetProvider {
             } catch (Exception ignored) {
             }
         }
-        int[] small = manager.getAppWidgetIds(new ComponentName(app, GamesWidget.class));
-        if (small != null && small.length > 0) manager.updateAppWidget(small, build(app, s, false));
-        int[] wide = manager.getAppWidgetIds(new ComponentName(app, WideWidget.class));
-        if (wide != null && wide.length > 0) manager.updateAppWidget(wide, build(app, s, true));
+        Class<?>[] kinds = {GamesWidget.class, WideWidget.class, RowSmallWidget.class, RowWideWidget.class};
+        for (int k = 0; k < kinds.length; k++) {
+            int[] ids = manager.getAppWidgetIds(new ComponentName(app, kinds[k]));
+            if (ids != null && ids.length > 0) manager.updateAppWidget(ids, build(app, s, k));
+        }
     }
 
-    private static RemoteViews build(Context app, Summary s, boolean wide) {
-        RemoteViews v = new RemoteViews(app.getPackageName(), wide ? R.layout.widget_wide : R.layout.widget);
+    private static final int SMALL = 0, WIDE = 1, ROW2 = 2, ROW4 = 3;
+
+    private static RemoteViews build(Context app, Summary s, int kind) {
+        int[] layouts = {R.layout.widget, R.layout.widget_wide, R.layout.widget_row2, R.layout.widget_row4};
+        RemoteViews v = new RemoteViews(app.getPackageName(), layouts[kind]);
+        boolean wide = kind == WIDE;
+        boolean full = kind == SMALL || kind == WIDE;      // label, park 가 있는 위젯
+        boolean hasFoot = kind != ROW2, hasEmblem = kind != ROW2;
 
         boolean home = s == null || s.next == null || s.next.home;
         int ink = home ? Color.WHITE : Color.parseColor("#0A2C63");
         int soft = home ? Color.parseColor("#CCFFFFFF") : Color.parseColor("#B30A2C63");
         v.setInt(R.id.root, "setBackgroundResource", home ? R.drawable.bg_home : R.drawable.bg_away);
         v.setInt(R.id.tag, "setBackgroundResource", home ? R.drawable.tag_home : R.drawable.tag_away);
-        v.setImageViewResource(R.id.emblem, home ? R.drawable.emblem_home : R.drawable.emblem_away);
+        if (hasEmblem) v.setImageViewResource(R.id.emblem, home ? R.drawable.emblem_home : R.drawable.emblem_away);
         v.setTextColor(R.id.tag, home ? Color.parseColor("#074CA1") : Color.WHITE);
-        v.setTextColor(R.id.label, soft);
         v.setTextColor(R.id.hero, ink);
         v.setTextColor(R.id.date, home ? Color.parseColor("#FFD23F") : Color.parseColor("#0A2C63"));
-        v.setTextColor(R.id.park, ink);
-        v.setTextColor(R.id.foot, soft);
+        if (full) {
+            v.setTextColor(R.id.label, soft);
+            v.setTextColor(R.id.park, ink);
+        }
+        if (hasFoot) v.setTextColor(R.id.foot, soft);
 
         if (s == null) {
             v.setTextViewText(R.id.tag, "");
             v.setTextViewText(R.id.hero, "일정 받는 중");
             v.setTextViewText(R.id.date, "");
-            v.setTextViewText(R.id.park, "");
-            v.setTextViewText(R.id.foot, "인터넷에 연결되면 표시됩니다");
+            if (full) v.setTextViewText(R.id.park, "");
+            if (hasFoot) v.setTextViewText(R.id.foot, full ? "인터넷에 연결되면 표시됩니다" : "");
         } else {
             boolean today = s.next != null && s.next.date.equals(s.today);
-            v.setTextViewText(R.id.label, today ? "오늘 경기" : "삼성 라이온즈");
             v.setTextViewText(R.id.tag, s.tagText());
             v.setTextViewText(R.id.hero, s.heroText());
-            v.setTextViewText(R.id.date, s.dateText());
-            v.setTextViewText(R.id.park, s.parkText());
-            v.setTextViewText(R.id.foot, s.next == null ? s.recordText() : s.footText());
+            if (full) {
+                v.setTextViewText(R.id.label, today ? "오늘 경기" : "삼성 라이온즈");
+                v.setTextViewText(R.id.date, s.dateText());
+                v.setTextViewText(R.id.park, s.parkText());
+                v.setTextViewText(R.id.foot, s.next == null ? s.recordText() : s.footText());
+            } else if (kind == ROW4) {
+                v.setTextViewText(R.id.date, s.next == null ? "" : s.dateText() + " · " + s.parkText());
+                v.setTextViewText(R.id.foot, s.next == null ? s.recordText() : s.shortFoot());
+            } else {
+                v.setTextViewText(R.id.date, s.dateText());
+            }
         }
 
         if (wide) {
