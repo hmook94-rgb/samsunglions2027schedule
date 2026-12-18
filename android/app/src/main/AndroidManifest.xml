@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -67,5 +68,8 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_row4_info" />
         </receiver>
+        <receiver
+            android:name=".LineupReceiver"
+            android:exported="false" />
     </application>
 </manifest>

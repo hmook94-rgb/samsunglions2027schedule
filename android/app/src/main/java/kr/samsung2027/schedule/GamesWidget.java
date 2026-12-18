@@ -76,6 +76,34 @@ public class GamesWidget extends AppWidgetProvider {
         String result = fresh != null ? fresh : base;
         if (result != null) prefs.edit().putString(KEY, result).apply();
         render(app, result);
+        if (base != null && fresh != null) notifyChanges(app, base, fresh);
+        try {
+            if (result != null) Lineup.scheduleNext(app, parse(result));
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** 오늘~모레 경기의 시작 시간이 바뀌었거나 취소되면 알림. */
+    private static void notifyChanges(Context app, String before, String after) {
+        try {
+            List<Game> a = parse(before), b = parse(after);
+            LocalDate today = LocalDate.now(SEOUL);
+            for (Game n : b) {
+                if (n.date.isBefore(today) || n.date.isAfter(today.plusDays(2)) || n.hasResult) continue;
+                Game o = null;
+                for (Game x : a) if (x.date.equals(n.date) && x.op.equals(n.op)) { o = x; break; }
+                if (o == null) continue;
+                String d = n.date.toString(), label = Summary.md(n.date) + " vs " + n.op;
+                if (!n.note.isEmpty() && o.note.isEmpty()) {
+                    if (Notifier.firstTime(app, "cancel|" + d + "|" + o.time))
+                        Notifier.show(app, Notifier.CH_CHANGE, 4000 + n.date.getDayOfYear(), "경기 취소: " + label, label + " " + o.time + " 경기가 " + n.note + "되었습니다.", d);
+                } else if (n.note.isEmpty() && !o.time.isEmpty() && !n.time.equals(o.time)) {
+                    if (Notifier.firstTime(app, "time|" + d + "|" + o.time + ">" + n.time))
+                        Notifier.show(app, Notifier.CH_CHANGE, 4000 + n.date.getDayOfYear(), "경기 시간 변경: " + label, label + " 경기 시작이 " + o.time + " → " + n.time + "(으)로 바뀌었습니다.", d);
+                }
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     private static String download(String address) throws Exception {

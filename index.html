@@ -108,6 +108,12 @@ section h2 small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-si
 .viewer{position:fixed;inset:0;z-index:30;background:#000e;display:flex;align-items:center;justify-content:center}
 .viewer[hidden]{display:none}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain}
+.lu{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;margin-bottom:6px}
+.lu>div{background:var(--off);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.lu b{display:block;margin-bottom:4px}
+.lu div div{padding:2px 0}.lu span{color:var(--muted);font-size:12px}
+.tinyRow{text-align:center;margin:22px 0 0;font-size:11px;color:var(--muted)}
+.tiny{font:inherit;font-size:11px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:99px;padding:3px 10px;cursor:pointer}
 footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 30px);font-size:12px;color:var(--muted);line-height:1.6}
 .msg{max-width:1180px;margin:10px auto 0;padding:0 14px;font-size:13px;color:var(--muted)}
 </style>
@@ -126,7 +132,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bo
 <div class="sheet" id="sheet" hidden><div class="panel" id="panel"></div></div>
 <div class="viewer" id="viewer" hidden><img id="viewImg" alt="직관 사진"></div>
 <input type="file" id="pick" accept="image/*" multiple hidden>
-<footer>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있습니다. 기록과 사진은 이 휴대폰 안에만 저장됩니다.<br>· 구단 엠블럼은 각 구단의 상표입니다. 개인·지인 사용 용도입니다.<br>· 경기 결과는 하루에 몇 번 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.</footer>
+<footer>· 앱에서는 경기 1시간 전쯤 라인업이 발표되면, 그리고 경기 시간이 바뀌거나 취소되면 알림을 보냅니다.<br>· 홈은 파란 칸, 원정은 하늘색 칸입니다. 오늘 날짜는 주황 테두리로 표시됩니다.<br>· 경기 칸을 누르면 직관 기록(메모·사진)을 남길 수 있습니다. 기록과 사진은 이 휴대폰 안에만 저장됩니다.<br>· 구단 엠블럼은 각 구단의 상표입니다. 개인·지인 사용 용도입니다.<br>· 경기 결과는 하루에 몇 번 자동으로 반영됩니다. 경기 시간은 중계 사정에 따라 바뀔 수 있습니다.<p class="tinyRow" id="tinyTest" hidden><button class="tiny" data-act="test">🔔 알림 테스트</button> <span id="testMsg"></span></p></footer>
 <script>
 {
 const COLOR = { LG: "#c30452", 두산: "#131230", SSG: "#ce0e2d", KT: "#1a1a1a", KIA: "#ea0029", 롯데: "#041e42", NC: "#315288", 한화: "#ff6600", 키움: "#820024", 삼성: "#074ca1" };
@@ -191,6 +197,7 @@ async function renderMine() {
   }
   h += `<div class="btns"><button class="btn" data-act="backup">기록 백업 · 복원</button></div></div>`;
   $("mine").innerHTML = h;
+  if (pendingOpen) { const d = pendingOpen; pendingOpen = null; window.openGameFromApp(d); }
   for (const k of keys) {
     try { const ps = await photosOf(k); const el = [...$("mine").querySelectorAll("[data-th]")].find(e => e.dataset.th === k); if (ps[0] && el) el.src = objUrl(ps[0].blob); } catch {}
   }
@@ -202,12 +209,29 @@ const closeSheet = () => { if (history.state?.sheet) history.back(); else hideSh
 window.addEventListener("popstate", () => { if (!$("viewer").hidden) { $("viewer").hidden = true; return; } if (!$("sheet").hidden) hideSheet(); });
 const openPanel = html => { $("panel").innerHTML = html; if ($("sheet").hidden) { $("sheet").hidden = false; history.pushState({ sheet: 1 }, ""); } };
 
+const appLineup = date => { try { const j = window.SamsungApp?.lineupJson?.(date); return j ? JSON.parse(j) : null; } catch { return null; } };
+const lineupHtml = lu => `<div class="fl">라인업${lu.myStarter || lu.opStarter ? ` · 선발 ${esc(lu.myStarter || "미정")} vs ${esc(lu.opStarter || "미정")}` : ""}</div>
+  <div class="lu"><div><b>삼성</b>${(lu.my || []).map(p => `<div>${esc(p.no)}. ${esc(p.name)} <span>${esc(p.pos)}</span></div>`).join("")}</div>
+  <div><b>${esc(lu.op)}</b>${(lu.their || []).map(p => `<div>${esc(p.no)}. ${esc(p.name)} <span>${esc(p.pos)}</span></div>`).join("")}</div></div>`;
+// 알림을 눌러 앱이 열리면 그 날짜의 경기 창을 띄웁니다.
+let pendingOpen = null;
+window.openGameFromApp = date => {
+  const k = Object.keys(GAMES).find(x => x.startsWith(date + "|"));
+  if (k) return openSheet(k);
+  const lu = appLineup(date);
+  if (lu) return openPanel(`<h3>${mdk(date)} vs ${esc(lu.op)}</h3><div class="meta">${esc(PARK[lu.park] ?? lu.park)} · ${lu.home ? "홈" : "원정"} · ${esc(lu.time)}</div>${lineupHtml(lu)}<div class="btns"><button class="btn" data-act="close">닫기</button></div>`);
+  if (!Object.keys(GAMES).length) pendingOpen = date;
+};
+window.onTestDone = msg => { $("testMsg").textContent = msg; };
+if (window.SamsungApp?.testNotify) $("tinyTest").hidden = false;
+
 async function openSheet(k) {
   const g = GAMES[k]; if (!g) return;
   cur = k; armed = false;
   const a = attend[k], future = k.slice(0, 10) > todayKey;
   openPanel(`<h3>${mdk(g.date)} vs ${esc(g.op)}</h3>
     <div class="meta">${esc(PARK[g.park] ?? g.park)} · ${g.home ? "홈" : "원정"} · ${esc(g.time)}${g.result ? ` · ${g.result.my}:${g.result.op} ${esc(g.result.w)}` : g.note ? " · " + esc(g.note) : ""}</div>
+    ${(() => { const lu = appLineup(g.date); return lu ? lineupHtml(lu) : ""; })()}
     <label class="ck"><input type="checkbox" id="attCk" ${a ? "checked" : ""}> ${future ? "직관 예정이에요" : "직관했어요"}</label>
     <div class="fl">메모 (좌석, 같이 간 사람, 한 줄 후기 등)</div>
     <textarea id="attMemo" placeholder="예) 3루 블루존 12열, 친구랑">${esc(a?.memo ?? "")}</textarea>
@@ -244,6 +268,7 @@ document.addEventListener("click", async e => {
   const d = t.closest("[data-del]"); if (d) { await delPhoto(d.dataset.del).catch(() => {}); await drawPhotos(); return; }
   const act = t.closest("[data-act]")?.dataset.act;
   if (act === "close") return closeSheet();
+  if (act === "test") { $("testMsg").textContent = "보내는 중…"; try { window.SamsungApp.testNotify(); } catch { $("testMsg").textContent = "앱에서만 쓸 수 있어요."; } return; }
   if (act === "save" && cur) {
     const on = $("attCk").checked, memo = $("attMemo").value.trim();
     if (on) { attend[cur] = { memo, at: attend[cur]?.at ?? Date.now() }; saveAttend(); }

@@ -3,6 +3,8 @@ package kr.samsung2027.schedule;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Window;
@@ -20,12 +22,20 @@ import android.webkit.WebViewClient;
 /** 앱 화면: GitHub Pages 에 올린 달력을 그대로 보여줍니다. 열 때마다 위젯도 새로 받아옵니다. */
 public class MainActivity extends Activity {
     private static final int PICK_PHOTOS = 1001;
+    static final String EXTRA_DATE = "open_date";
     private WebView web;
+    private String pendingDate;   // 알림을 눌러 열었을 때 보여줄 경기 날짜
+    private boolean pageReady;
     private ValueCallback<Uri[]> fileCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        pendingDate = getIntent().getStringExtra(EXTRA_DATE);
+        Notifier.ensureChannels(this);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7);
+        }
         Window w = getWindow();
         w.setStatusBarColor(0xFF074CA1);
 
@@ -41,6 +51,12 @@ public class MainActivity extends Activity {
                 if (u.toString().startsWith(BuildConfig.APP_URL)) return false;
                 startActivity(new Intent(Intent.ACTION_VIEW, u)); // 다른 사이트는 브라우저로
                 return true;
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageReady = true;
+                openPending();
             }
 
             @Override
@@ -87,11 +103,44 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.applyAppGames && window.applyAppGames(" + JSONObject.quote(json) + ")", null);
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String d = intent.getStringExtra(EXTRA_DATE);
+        if (d != null) {
+            pendingDate = d;
+            if (pageReady) openPending();
+        }
+    }
+
+    /** 알림에서 열었으면 그 경기 창(라인업)을 띄웁니다. 달력이 아직 준비 전이면 index.html 이 기다렸다가 엽니다. */
+    private void openPending() {
+        if (pendingDate == null || web == null) return;
+        web.evaluateJavascript("window.openGameFromApp && window.openGameFromApp(" + JSONObject.quote(pendingDate) + ")", null);
+        pendingDate = null;
+    }
+
     private class Bridge {
         @JavascriptInterface
         public String gamesJson() {
             String json = GamesWidget.cached(MainActivity.this);
             return json == null ? "" : json;
+        }
+
+        /** 그 날짜에 받아 둔 라인업 (없으면 빈 글자). */
+        @JavascriptInterface
+        public String lineupJson(String date) {
+            String json = Lineup.saved(MainActivity.this, date);
+            return json == null ? "" : json;
+        }
+
+        /** 맨 아래 "알림 테스트": 지난 시즌 경기 라인업으로 알림을 보내고, 결과를 화면에 알려줍니다. */
+        @JavascriptInterface
+        public void testNotify() {
+            new Thread(() -> {
+                String msg = Lineup.test(MainActivity.this);
+                runOnUiThread(() -> web.evaluateJavascript("window.onTestDone && window.onTestDone(" + JSONObject.quote(msg) + ")", null));
+            }).start();
         }
     }
 
