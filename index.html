@@ -23,7 +23,7 @@ html{scroll-behavior:smooth}
 
 .top{background:var(--home);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 18px 18px}
 .top .in{max-width:1180px;margin:0 auto}
-.top h1{font-size:clamp(26px,5vw,44px);line-height:1.1;margin:0 0 6px}
+.top h1 .nw{white-space:nowrap}.top h1{font-size:clamp(26px,5vw,44px);line-height:1.1;margin:0 0 6px}
 .top .src{margin:0;opacity:.8;font-size:13px}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px}
 .stats b{font-size:24px;font-weight:800;margin-right:4px;font-variant-numeric:tabular-nums}
@@ -120,8 +120,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bo
 </head>
 <body>
 <div class="top"><div class="in">
-  <div class="hd"><img class="me" src="logos/samsung.png" alt="삼성 라이온즈"><div><h1>2027 삼성라이온즈 경기 일정</h1>
-  <p class="src" id="src">KBO 정규시즌 · 출처: 다음 스포츠</p></div></div>
+  <div class="hd"><img class="me" src="logos/samsung.png" alt="삼성 라이온즈"><div><h1><span class="nw">2027 삼성라이온즈</span> <span class="nw">경기 일정</span></h1>
+  <p class="src" id="src"></p></div></div>
   <div class="stats" id="stats"></div>
   <div class="next" id="next"></div>
 </div></div>
@@ -315,7 +315,7 @@ function render(data) {
   else nx += `<span class="v">남은 경기가 없습니다</span>`;
   if (last) nx += `<span class="k" style="flex-basis:100%">지난 경기 ${md(last.date)} vs ${esc(last.op)} ${last.result.my}:${last.result.op} ${esc(last.result.w)}</span>`;
   $("next").innerHTML = nx;
-  if (data.updated) $("src").textContent = `KBO 정규시즌 · 출처: 다음 스포츠 · ${new Date(data.updated).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} 기준`;
+  if (data.updated) $("src").textContent = `${new Date(data.updated).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} 기준`;
 
   const months = [...new Set(games.map(g => +g.date.slice(5, 7)))].sort((a, b) => a - b);
   const curM = now.getFullYear() === year ? now.getMonth() + 1 : null;
