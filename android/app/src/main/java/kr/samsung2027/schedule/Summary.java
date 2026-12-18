@@ -31,8 +31,10 @@ public final class Summary {
     public final LocalDate today;
     public final boolean seasonStarted;
     public final int rank; // 0 = 순위 없음
+    private final List<Game> games;
 
-    private Summary(Game next, Game last, int wins, int losses, int draws, LocalDate today, boolean started, int rank) {
+    private Summary(List<Game> games, Game next, Game last, int wins, int losses, int draws, LocalDate today, boolean started, int rank) {
+        this.games = games;
         this.next = next;
         this.last = last;
         this.wins = wins;
@@ -62,7 +64,7 @@ public final class Summary {
                 next = g;
             }
         }
-        return new Summary(next, last, w, l, d, today, last != null, last != null ? rank : 0);
+        return new Summary(games, next, last, w, l, d, today, last != null, last != null ? rank : 0);
     }
 
     public static String parkName(String p) {
@@ -72,6 +74,23 @@ public final class Summary {
 
     public static String md(LocalDate d) {
         return d.getMonthValue() + "." + d.getDayOfMonth() + "(" + DOW[d.getDayOfWeek().getValue() - 1] + ")";
+    }
+
+    /** 다음 경기 뒤로 이어지는 경기 n개 (취소·결과 난 경기 제외). */
+    public List<Game> upcoming(int n) {
+        List<Game> out = new java.util.ArrayList<>();
+        boolean after = false;
+        for (Game g : games) {
+            if (g == next) { after = true; continue; }
+            if (after && !g.hasResult && g.note.isEmpty()) out.add(g);
+            if (out.size() >= n) break;
+        }
+        return out;
+    }
+
+    /** "3.21(일) vs NC · 홈" */
+    public static String rowText(Game g) {
+        return md(g.date) + " vs " + g.op + " · " + (g.home ? "홈" : "원정");
     }
 
     public String heroText() {

@@ -3,4 +3,6 @@
     <string name="app_name">27 삼성 일정</string>
     <string name="widget_name">삼성 다음 경기</string>
     <string name="widget_desc">다음 경기, 홈/원정, 시즌 전적</string>
+    <string name="widget_wide_name">삼성 경기 일정 (넓게)</string>
+    <string name="widget_wide_desc">다음 경기와 이후 일정 3경기, 순위·전적</string>
 </resources>

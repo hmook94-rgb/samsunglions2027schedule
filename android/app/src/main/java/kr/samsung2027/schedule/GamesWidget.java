@@ -133,10 +133,6 @@ public class GamesWidget extends AppWidgetProvider {
 
     private static void render(Context app, String json) {
         AppWidgetManager manager = AppWidgetManager.getInstance(app);
-        int[] ids = manager.getAppWidgetIds(new ComponentName(app, GamesWidget.class));
-        if (ids == null || ids.length == 0) return;
-
-        RemoteViews v = new RemoteViews(app.getPackageName(), R.layout.widget);
         Summary s = null;
         if (json != null) {
             try {
@@ -144,6 +140,14 @@ public class GamesWidget extends AppWidgetProvider {
             } catch (Exception ignored) {
             }
         }
+        int[] small = manager.getAppWidgetIds(new ComponentName(app, GamesWidget.class));
+        if (small != null && small.length > 0) manager.updateAppWidget(small, build(app, s, false));
+        int[] wide = manager.getAppWidgetIds(new ComponentName(app, WideWidget.class));
+        if (wide != null && wide.length > 0) manager.updateAppWidget(wide, build(app, s, true));
+    }
+
+    private static RemoteViews build(Context app, Summary s, boolean wide) {
+        RemoteViews v = new RemoteViews(app.getPackageName(), wide ? R.layout.widget_wide : R.layout.widget);
 
         boolean home = s == null || s.next == null || s.next.home;
         int ink = home ? Color.WHITE : Color.parseColor("#0A2C63");
@@ -174,9 +178,20 @@ public class GamesWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.foot, s.next == null ? s.recordText() : s.footText());
         }
 
+        if (wide) {
+            v.setInt(R.id.box, "setBackgroundResource", home ? R.drawable.box_home : R.drawable.box_away);
+            v.setTextColor(R.id.listTitle, soft);
+            java.util.List<Game> next = s == null ? new java.util.ArrayList<>() : s.upcoming(3);
+            int[] rows = {R.id.row1, R.id.row2, R.id.row3};
+            for (int i = 0; i < rows.length; i++) {
+                v.setTextColor(rows[i], ink);
+                v.setTextViewText(rows[i], i < next.size() ? Summary.rowText(next.get(i)) : (i == 0 && s != null ? "남은 일정은 KBO 발표 후" : ""));
+            }
+        }
+
         Intent open = new Intent(app, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(app, 0, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        manager.updateAppWidget(ids, v);
+        return v;
     }
 }
