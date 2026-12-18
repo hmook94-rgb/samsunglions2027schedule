@@ -65,7 +65,7 @@ async function main() {
     const body = `leId=1&srIdList=${encodeURIComponent("0,9,6")}&seasonId=${SEASON}&gameMonth=${String(month).padStart(2, "0")}&teamId=${CODE}`;
     const r = await fetch(URL_BASE, { method: "POST", body, headers: { "User-Agent": "Mozilla/5.0 (samsung-schedule-app)", "Accept": "application/json, text/javascript, */*", "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest" } });
     const text = await r.text();
-    if (!r.ok || !text.trimStart().startsWith("{")) throw new Error(`KBO ${month}월: HTTP ${r.status}, ${r.headers.get("content-type")}, ${r.url}\n${text.slice(0, 300)}`);
+    if (!r.ok || !text.trimStart().startsWith("{")) throw new Error(`KBO ${month}월: HTTP ${r.status}, ${r.headers.get("content-type")}, ${r.url}\n제목: ${(text.match(/<title>([\s\S]*?)<\/title>/i) ?? [])[1]?.trim()}\n본문: ${text.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 400)}`);
     games.push(...parseMonth(JSON.parse(text), SEASON));
   }
   if (games.length < 100) throw new Error(`경기가 ${games.length}개뿐이라 저장하지 않습니다 (KBO 응답 형식이 바뀌었을 수 있음)`);
