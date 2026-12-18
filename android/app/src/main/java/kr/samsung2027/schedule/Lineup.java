@@ -23,8 +23,6 @@ import java.util.List;
 public final class Lineup {
     static final ZoneId SEOUL = ZoneId.of("Asia/Seoul");
     static final String EXTRA_DATE = "date", EXTRA_TIME = "time";
-    private static final String GAME_LIST = "https://www.koreabaseball.com/ws/Main.asmx/GetKboGameList";
-    private static final String LINEUP = "https://www.koreabaseball.com/ws/Schedule.asmx/GetLineUpAnalysis";
     private static final String PREFS = "lineups";
 
     private Lineup() {
@@ -65,7 +63,7 @@ public final class Lineup {
 
     // ───────── 확인 ─────────
 
-    /** 알람이 울렸을 때: 오늘 경기 정보와 라인업을 확인해 알림을 보냅니다. */
+    /** 알람이 울렸을 때: 다음 스포츠에서 오늘 경기 정보(시작 시간·취소·선발)와 라인업을 확인해 알림을 보냅니다. */
     static void check(Context c, String date, String time) {
         LocalDate d;
         try {
@@ -81,20 +79,17 @@ public final class Lineup {
                 retryOrStop(c, date, time, start, now);
                 return;
             }
-            String place = g.optString("S_NM", "");
-            boolean home = Kbo.CODE.equals(g.optString("HOME_ID"));
-            String op = home ? g.optString("AWAY_NM") : g.optString("HOME_NM");
-            String label = Summary.md(d) + " vs " + op;
+            JSONObject game = Daum.toGame(g);
+            String op = game.optString("op"), label = Summary.md(d) + " vs " + op;
 
             // 취소
-            if (!"0".equals(g.optString("CANCEL_SC_ID", "0"))) {
-                String why = g.optString("CANCEL_SC_NM", "취소").trim();
+            if (!game.optString("note").isEmpty()) {
                 if (Notifier.firstTime(c, "cancel|" + date + "|" + time))
-                    Notifier.show(c, Notifier.CH_CHANGE, 4000 + d.getDayOfYear(), "경기 취소: " + label, label + " " + time + " 경기가 " + why + "되었습니다.", date);
+                    Notifier.show(c, Notifier.CH_CHANGE, 4000 + d.getDayOfYear(), "경기 취소: " + label, label + " " + time + " 경기가 취소되었습니다.", date);
                 return;
             }
             // 시작 시간 변경
-            String newTime = g.optString("G_TM", time).trim();
+            String newTime = game.optString("time", time);
             if (!newTime.isEmpty() && !newTime.equals(time)) {
                 if (Notifier.firstTime(c, "time|" + date + "|" + time + ">" + newTime))
                     Notifier.show(c, Notifier.CH_CHANGE, 4000 + d.getDayOfYear(), "경기 시간 변경: " + label, label + " 경기 시작이 " + time + " → " + newTime + "(으)로 바뀌었습니다.", date);
@@ -107,9 +102,9 @@ public final class Lineup {
                 }
             }
             // 라인업
-            String gid = g.optString("G_ID");
-            if (gid.isEmpty() || Notifier.alreadySent(c, "lineup|" + gid)) return;
-            JSONObject lu = fetchLineup(g, home, op, place, d, time);
+            String gid = String.valueOf(g.optLong("gameId"));
+            if (Notifier.alreadySent(c, "lineup|" + gid)) return;
+            JSONObject lu = fetchLineup(g, game, d, time);
             if (lu == null) {
                 retryOrStop(c, date, time, start, now);
                 return;
@@ -126,73 +121,61 @@ public final class Lineup {
         if (start != null && now.plusMinutes(10).isBefore(start.plusMinutes(10))) schedule(c, date, time, now.plusMinutes(10));
     }
 
-    /** KBO 경기 목록에서 그 날짜의 삼성 경기 (더블헤더면 첫 경기). */
+    /** 그 날짜의 삼성 경기 (다음 스포츠 원본, 더블헤더면 첫 경기). */
     static JSONObject findGame(LocalDate d) throws Exception {
-        String ymd = String.format("%04d%02d%02d", d.getYear(), d.getMonthValue(), d.getDayOfMonth());
-        String text = Kbo.http(GAME_LIST, "leId=1&srId=0%2C1%2C3%2C4%2C5%2C7%2C9&date=" + ymd).trim();
-        if (!text.startsWith("{")) return null;
-        JSONArray arr = new JSONObject(text).optJSONArray("game");
-        if (arr == null) return null;
-        for (int i = 0; i < arr.length(); i++) {
-            JSONObject g = arr.getJSONObject(i);
-            if (Kbo.CODE.equals(g.optString("HOME_ID")) || Kbo.CODE.equals(g.optString("AWAY_ID"))) return g;
-        }
-        return null;
+        List<JSONObject> list = Daum.rawSchedule(d, d, d.getYear());
+        JSONObject first = null;
+        for (JSONObject g : list) if (first == null || g.optString("startTime").compareTo(first.optString("startTime")) < 0) first = g;
+        return first;
     }
 
-    /** 라인업이 발표됐으면 정리한 JSON, 아니면 null. */
-    static JSONObject fetchLineup(JSONObject g, boolean home, String op, String place, LocalDate d, String time) throws Exception {
-        String body = "leId=1&srId=" + g.optInt("SR_ID", 0) + "&seasonId=" + g.optInt("SEASON_ID", d.getYear()) + "&gameId=" + g.optString("G_ID");
-        String text = Kbo.http(LINEUP, body).trim();
-        if (!text.startsWith("[")) return null;
-        JSONArray a = new JSONArray(text);
-        if (a.length() < 5 || !a.getJSONArray(0).getJSONObject(0).optBoolean("LINEUP_CK", false)) return null;
-        // [1],[3] = 홈팀 / [2],[4] = 원정팀
-        JSONArray homeRows = rows(a.getJSONArray(3).getString(0)), awayRows = rows(a.getJSONArray(4).getString(0));
-        JSONArray mine = home ? homeRows : awayRows, theirs = home ? awayRows : homeRows;
-        if (mine.length() == 0) return null;
+    /** 라인업이 발표됐으면(양 팀 1~9번) 정리한 JSON, 아니면 null. */
+    static JSONObject fetchLineup(JSONObject raw, JSONObject game, LocalDate d, String time) throws Exception {
+        JSONObject j = Daum.json(Daum.API + "SPORTS_GAME?gameId=" + raw.optLong("gameId") + "&detail=lineup");
+        JSONObject doc = j.optJSONObject("document");
+        if (doc == null) return null;
+        JSONObject rc = doc.optJSONObject("relatedContents");
+        JSONObject lineup = rc == null ? null : rc.optJSONObject("lineup");
+        if (lineup == null) return null;
+        boolean home = game.optBoolean("home");
+        JSONArray mine = order(lineup.optJSONArray(home ? "home" : "away")), theirs = order(lineup.optJSONArray(home ? "away" : "home"));
+        if (mine.length() < 9) return null;
         JSONObject lu = new JSONObject();
         lu.put("date", d.toString());
         lu.put("time", time);
-        lu.put("op", op);
-        lu.put("park", place);
+        lu.put("op", game.optString("op"));
+        lu.put("park", game.optString("park"));
         lu.put("home", home);
-        lu.put("myStarter", (home ? g.optString("B_PIT_P_NM") : g.optString("T_PIT_P_NM")).trim());
-        lu.put("opStarter", (home ? g.optString("T_PIT_P_NM") : g.optString("B_PIT_P_NM")).trim());
+        lu.put("tv", game.optString("tv"));
+        lu.put("myStarter", starter(doc, home ? "homeStartPitcher" : "awayStartPitcher", game.optString("myStarter")));
+        lu.put("opStarter", starter(doc, home ? "awayStartPitcher" : "homeStartPitcher", game.optString("opStarter")));
         lu.put("my", mine);
         lu.put("their", theirs);
         return lu;
     }
 
-    private static JSONArray rows(String tableJson) throws Exception {
-        JSONArray out = new JSONArray();
-        JSONArray rs = new JSONObject(tableJson).optJSONArray("rows");
-        if (rs == null) return out;
-        for (int i = 0; i < rs.length(); i++) {
-            JSONArray r = rs.getJSONObject(i).optJSONArray("row");
-            if (r == null || r.length() < 3) continue;
-            JSONObject p = new JSONObject();
-            p.put("no", Kbo.strip(r.getJSONObject(0).optString("Text")));
-            p.put("pos", Kbo.strip(r.getJSONObject(1).optString("Text")));
-            p.put("name", Kbo.strip(r.getJSONObject(2).optString("Text")));
-            out.put(p);
-        }
-        return out;
+    private static String starter(JSONObject doc, String key, String fallback) {
+        JSONObject p = doc.optJSONObject(key);
+        String n = p == null ? "" : p.optString("nameKo", p.optString("name", ""));
+        return (n.isEmpty() ? fallback : n).trim();
     }
 
-    private static String shortPos(String pos) {
-        switch (pos) {
-            case "중견수": return "중";
-            case "좌익수": return "좌";
-            case "우익수": return "우";
-            case "유격수": return "유";
-            case "포수": return "포";
-            case "지명타자": return "지";
-            case "1루수": return "1";
-            case "2루수": return "2";
-            case "3루수": return "3";
-            default: return pos;
+    /** 선발 출전 선수만 타순(1~9)대로. */
+    private static JSONArray order(JSONArray all) throws Exception {
+        JSONObject[] slot = new JSONObject[10];
+        for (int i = 0; all != null && i < all.length(); i++) {
+            JSONObject p = all.getJSONObject(i);
+            int no = p.optInt("battingOrder", 0);
+            if (no < 1 || no > 9 || !p.optBoolean("isStarted", true) || slot[no] != null) continue;
+            JSONObject o = new JSONObject();
+            o.put("no", String.valueOf(no));
+            o.put("name", p.optString("name", p.optString("nameKo", "")));
+            o.put("pos", p.optString("positionName", ""));
+            slot[no] = o;
         }
+        JSONArray out = new JSONArray();
+        for (int no = 1; no <= 9; no++) if (slot[no] != null) out.put(slot[no]);
+        return out;
     }
 
     static String titleOf(JSONObject lu, boolean test) {
@@ -203,12 +186,12 @@ public final class Lineup {
     static String textOf(JSONObject lu) {
         StringBuilder sb = new StringBuilder();
         String ms = lu.optString("myStarter"), os = lu.optString("opStarter");
-        if (!ms.isEmpty() || !os.isEmpty()) sb.append("선발 ").append(ms.isEmpty() ? "미정" : ms).append(" vs ").append(os.isEmpty() ? "미정" : os).append(" · ").append(lu.optString("park")).append('\n');
+        if (!ms.isEmpty() || !os.isEmpty()) sb.append("선발 ").append(ms.isEmpty() ? "미정" : ms).append(" vs ").append(os.isEmpty() ? "미정" : os).append(" · ").append(lu.optString("park")).append(lu.optString("tv").isEmpty() ? "" : " · " + lu.optString("tv")).append('\n');
         JSONArray my = lu.optJSONArray("my");
         for (int i = 0; my != null && i < my.length(); i++) {
             JSONObject p = my.optJSONObject(i);
-            if (i > 0) sb.append(i % 3 == 0 ? "\n" : "  ");
-            sb.append(p.optString("no")).append(". ").append(p.optString("name")).append('(').append(shortPos(p.optString("pos"))).append(')');
+            if (i > 0) sb.append(i % 3 == 0 ? "\n" : "   ");
+            sb.append(p.optString("no")).append(". ").append(p.optString("name"));
         }
         return sb.toString();
     }
@@ -229,14 +212,13 @@ public final class Lineup {
         try {
             LocalDate d = LocalDate.of(2026, 4, 3);
             JSONObject g = findGame(d);
-            if (g == null) return "KBO에서 테스트 경기 정보를 받지 못했어요. 인터넷 연결을 확인해 주세요.";
-            boolean home = Kbo.CODE.equals(g.optString("HOME_ID"));
-            String op = home ? g.optString("AWAY_NM") : g.optString("HOME_NM");
-            JSONObject lu = fetchLineup(g, home, op, g.optString("S_NM"), d, g.optString("G_TM", "18:30").trim());
-            if (lu == null) return "KBO에서 테스트 라인업을 받지 못했어요.";
+            if (g == null) return "다음 스포츠에서 테스트 경기 정보를 받지 못했어요. 인터넷 연결을 확인해 주세요.";
+            JSONObject game = Daum.toGame(g);
+            JSONObject lu = fetchLineup(g, game, d, game.optString("time", "18:30"));
+            if (lu == null) return "다음 스포츠에서 테스트 라인업을 받지 못했어요.";
             save(c, d.toString(), lu);
             Notifier.show(c, Notifier.CH_LINEUP, 3999, titleOf(lu, true), textOf(lu), d.toString());
-            Notifier.show(c, Notifier.CH_CHANGE, 4999, "[테스트] 경기 시간 변경: " + Summary.md(d) + " vs " + op,
+            Notifier.show(c, Notifier.CH_CHANGE, 4999, "[테스트] 경기 시간 변경: " + Summary.md(d) + " vs " + game.optString("op"),
                     "실제로 시간이 바뀌면 이렇게 알려드려요. 예) 경기 시작이 18:30 → 17:00(으)로 바뀌었습니다.", d.toString());
             return "알림 2개를 보냈어요. 안 오면 휴대폰 설정에서 이 앱의 알림을 켜 주세요.";
         } catch (Exception e) {

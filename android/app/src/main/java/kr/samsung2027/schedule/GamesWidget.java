@@ -58,7 +58,7 @@ public class GamesWidget extends AppWidgetProvider {
 
     /**
      * 1) 저장본이 없으면 GitHub Pages 의 기본 일정을 받고
-     * 2) 휴대폰에서 KBO 홈페이지의 최신 일정·결과·순위를 받아 합친 뒤 저장하고 위젯을 다시 그립니다.
+     * 2) 휴대폰에서 다음 스포츠의 최신 일정·결과·순위를 받아 합친 뒤 저장하고 위젯을 다시 그립니다.
      */
     private static void refreshNow(Context app, boolean all) {
         SharedPreferences prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -72,7 +72,7 @@ public class GamesWidget extends AppWidgetProvider {
                 // 인터넷이 없으면 다음에 다시
             }
         }
-        String fresh = Kbo.update(base, LocalDate.now(SEOUL), all);
+        String fresh = Daum.update(base, LocalDate.now(SEOUL), all);
         String result = fresh != null ? fresh : base;
         if (result != null) prefs.edit().putString(KEY, result).apply();
         render(app, result);
@@ -96,7 +96,7 @@ public class GamesWidget extends AppWidgetProvider {
                 String d = n.date.toString(), label = Summary.md(n.date) + " vs " + n.op;
                 if (!n.note.isEmpty() && o.note.isEmpty()) {
                     if (Notifier.firstTime(app, "cancel|" + d + "|" + o.time))
-                        Notifier.show(app, Notifier.CH_CHANGE, 4000 + n.date.getDayOfYear(), "경기 취소: " + label, label + " " + o.time + " 경기가 " + n.note + "되었습니다.", d);
+                        Notifier.show(app, Notifier.CH_CHANGE, 4000 + n.date.getDayOfYear(), "경기 취소: " + label, label + " " + o.time + " 경기가 취소되었습니다.", d);
                 } else if (n.note.isEmpty() && !o.time.isEmpty() && !n.time.equals(o.time)) {
                     if (Notifier.firstTime(app, "time|" + d + "|" + o.time + ">" + n.time))
                         Notifier.show(app, Notifier.CH_CHANGE, 4000 + n.date.getDayOfYear(), "경기 시간 변경: " + label, label + " 경기 시작이 " + o.time + " → " + n.time + "(으)로 바뀌었습니다.", d);

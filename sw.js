@@ -1,5 +1,5 @@
 // 앱 화면은 저장해 두고(오프라인에서도 열림), 경기 데이터는 항상 새로 받아오고 실패하면 저장본을 씁니다.
-const CACHE = "samsung-2027-v4";
+const CACHE = "samsung-2027-v5";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "data/games.json"];
 
 self.addEventListener("install", e => {
