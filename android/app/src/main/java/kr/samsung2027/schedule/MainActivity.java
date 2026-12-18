@@ -5,6 +5,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Window;
+
+import org.json.JSONObject;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -45,11 +48,28 @@ public class MainActivity extends Activity {
                 }
             }
         });
+        // 달력 화면(index.html)이 앱이 받아 둔 최신 결과·순위를 쓸 수 있게 합니다.
+        web.addJavascriptInterface(new Bridge(), "SamsungApp");
         setContentView(web);
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl(BuildConfig.APP_URL);
 
-        GamesWidget.refresh(this);
+        GamesWidget.refresh(this, () -> runOnUiThread(this::pushToPage));
+    }
+
+    /** 새로 받은 데이터를 열려 있는 달력에 바로 반영합니다. */
+    private void pushToPage() {
+        String json = GamesWidget.cached(this);
+        if (json == null || web == null) return;
+        web.evaluateJavascript("window.applyAppGames && window.applyAppGames(" + JSONObject.quote(json) + ")", null);
+    }
+
+    private class Bridge {
+        @JavascriptInterface
+        public String gamesJson() {
+            String json = GamesWidget.cached(MainActivity.this);
+            return json == null ? "" : json;
+        }
     }
 
     @Override

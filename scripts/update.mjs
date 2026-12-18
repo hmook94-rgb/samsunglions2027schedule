@@ -88,4 +88,6 @@ async function main() {
   console.log(`저장: ${games.length}경기, 결과 ${games.filter(g => g.result).length}경기, 순위 ${standing ? standing.rank + "위" : "없음"}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.error(e.message); process.exit(1); });
+// KBO는 해외 서버(GitHub)의 접속에 에러 페이지를 보내는 경우가 많습니다. 그때는 실패로 두지 않고 넘어갑니다.
+// (결과·순위는 안드로이드 앱이 휴대폰에서 직접 받아옵니다.)
+if (import.meta.url === `file://${process.argv[1]}`) main().catch(e => { console.warn("이번에는 KBO 데이터를 받지 못했습니다: " + e.message.split("\n")[0]); });

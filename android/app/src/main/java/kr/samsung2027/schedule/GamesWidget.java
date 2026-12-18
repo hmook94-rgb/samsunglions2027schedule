@@ -35,29 +35,47 @@ public class GamesWidget extends AppWidgetProvider {
         final Context app = context.getApplicationContext();
         new Thread(() -> {
             try {
-                refreshNow(app);
+                refreshNow(app, false);
             } finally {
                 pending.finish();
             }
         }).start();
     }
 
-    /** 앱을 열 때도 부릅니다. 네트워크는 백그라운드 스레드에서 씁니다. */
-    public static void refresh(Context context) {
-        final Context app = context.getApplicationContext();
-        new Thread(() -> refreshNow(app)).start();
+    /** 저장해 둔 최신 데이터(data/games.json 형식). 없으면 null. */
+    public static String cached(Context context) {
+        return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null);
     }
 
-    private static void refreshNow(Context app) {
+    /** 앱을 열 때 부릅니다. 시즌 전체를 KBO에서 받아오고, 끝나면 done 을 부릅니다(백그라운드 스레드). */
+    public static void refresh(Context context, Runnable done) {
+        final Context app = context.getApplicationContext();
+        new Thread(() -> {
+            refreshNow(app, true);
+            if (done != null) done.run();
+        }).start();
+    }
+
+    /**
+     * 1) 저장본이 없으면 GitHub Pages 의 기본 일정을 받고
+     * 2) 휴대폰에서 KBO 홈페이지의 최신 일정·결과·순위를 받아 합친 뒤 저장하고 위젯을 다시 그립니다.
+     */
+    private static void refreshNow(Context app, boolean all) {
         SharedPreferences prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        try {
-            String json = download(BuildConfig.APP_URL + "data/games.json");
-            parse(json); // 형식이 맞는지 먼저 확인
-            prefs.edit().putString(KEY, json).apply();
-        } catch (Exception ignored) {
-            // 인터넷이 없으면 마지막으로 받은 데이터를 씁니다.
+        String base = prefs.getString(KEY, null);
+        if (base == null) {
+            try {
+                String json = download(BuildConfig.APP_URL + "data/games.json");
+                parse(json); // 형식 확인
+                base = json;
+            } catch (Exception ignored) {
+                // 인터넷이 없으면 다음에 다시
+            }
         }
-        render(app, prefs.getString(KEY, null));
+        String fresh = Kbo.update(base, LocalDate.now(SEOUL), all);
+        String result = fresh != null ? fresh : base;
+        if (result != null) prefs.edit().putString(KEY, result).apply();
+        render(app, result);
     }
 
     private static String download(String address) throws Exception {
