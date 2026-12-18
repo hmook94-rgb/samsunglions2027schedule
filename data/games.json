@@ -1,7 +1,9 @@
 {
  "team": "삼성",
  "season": 2027,
- "updated": "2026-12-18T05:00:00Z",
+ "source": "다음 스포츠",
+ "updated": "2026-12-18T07:26:39.929Z",
+ "standing": null,
  "games": [
   {
    "date": "2027-03-20",
@@ -10,7 +12,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111525,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-21",
@@ -19,7 +25,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111530,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-23",
@@ -28,7 +38,11 @@
    "op": "롯데",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111534,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-24",
@@ -37,7 +51,11 @@
    "op": "롯데",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111539,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-25",
@@ -46,7 +64,11 @@
    "op": "롯데",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111544,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-26",
@@ -55,7 +77,11 @@
    "op": "키움",
    "park": "고척",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111552,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-27",
@@ -64,7 +90,11 @@
    "op": "키움",
    "park": "고척",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111556,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-28",
@@ -73,7 +103,11 @@
    "op": "키움",
    "park": "고척",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111562,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-30",
@@ -82,7 +116,11 @@
    "op": "LG",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111567,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-03-31",
@@ -91,7 +129,11 @@
    "op": "LG",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111572,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-01",
@@ -100,7 +142,11 @@
    "op": "LG",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111577,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-02",
@@ -109,7 +155,11 @@
    "op": "한화",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111578,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-03",
@@ -118,7 +168,11 @@
    "op": "한화",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111583,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-04",
@@ -127,7 +181,11 @@
    "op": "한화",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111588,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-06",
@@ -136,7 +194,11 @@
    "op": "KIA",
    "park": "광주",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111597,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-07",
@@ -145,7 +207,11 @@
    "op": "KIA",
    "park": "광주",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111602,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-08",
@@ -154,7 +220,11 @@
    "op": "KIA",
    "park": "광주",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111607,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-09",
@@ -163,7 +233,11 @@
    "op": "KT",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111610,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-10",
@@ -172,7 +246,11 @@
    "op": "KT",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111615,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-11",
@@ -181,7 +259,11 @@
    "op": "KT",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111620,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-13",
@@ -190,7 +272,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111626,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-14",
@@ -199,7 +285,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111631,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-15",
@@ -208,7 +298,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111636,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-16",
@@ -217,7 +311,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111642,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-17",
@@ -226,7 +324,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111646,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-18",
@@ -235,7 +337,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111652,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-20",
@@ -244,7 +350,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111653,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-21",
@@ -253,7 +363,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111658,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-22",
@@ -262,7 +376,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111663,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-23",
@@ -271,7 +389,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111671,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-24",
@@ -280,7 +402,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111676,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-25",
@@ -289,7 +415,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111681,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-27",
@@ -298,7 +428,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111685,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-28",
@@ -307,7 +441,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111690,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-29",
@@ -316,7 +454,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111695,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-04-30",
@@ -325,7 +467,11 @@
    "op": "두산",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111700,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-01",
@@ -334,7 +480,11 @@
    "op": "두산",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111705,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-02",
@@ -343,7 +493,11 @@
    "op": "두산",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111710,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-04",
@@ -352,7 +506,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111717,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-05",
@@ -361,7 +519,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111722,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-06",
@@ -370,7 +532,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111727,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-07",
@@ -379,7 +545,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111732,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-08",
@@ -388,7 +558,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111737,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-09",
@@ -397,7 +571,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111742,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-11",
@@ -406,7 +584,11 @@
    "op": "SSG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111746,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-12",
@@ -415,7 +597,11 @@
    "op": "SSG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111751,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-13",
@@ -424,7 +610,11 @@
    "op": "SSG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111756,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-14",
@@ -433,7 +623,11 @@
    "op": "NC",
    "park": "창원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111762,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-15",
@@ -442,7 +636,11 @@
    "op": "NC",
    "park": "창원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111767,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-16",
@@ -451,7 +649,11 @@
    "op": "NC",
    "park": "창원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111772,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-18",
@@ -460,7 +662,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111777,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-19",
@@ -469,7 +675,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111782,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-20",
@@ -478,7 +688,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111787,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-21",
@@ -487,7 +701,11 @@
    "op": "SSG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111791,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-22",
@@ -496,7 +714,11 @@
    "op": "SSG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111796,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-23",
@@ -505,7 +727,11 @@
    "op": "SSG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111801,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-25",
@@ -514,7 +740,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111804,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-26",
@@ -523,7 +753,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111809,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-27",
@@ -532,7 +766,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111814,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-28",
@@ -541,7 +779,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111822,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-29",
@@ -550,7 +792,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111826,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-05-30",
@@ -559,7 +805,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111832,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-01",
@@ -568,7 +818,11 @@
    "op": "NC",
    "park": "창원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111837,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-02",
@@ -577,7 +831,11 @@
    "op": "NC",
    "park": "창원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111842,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-03",
@@ -586,7 +844,11 @@
    "op": "NC",
    "park": "창원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111847,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-04",
@@ -595,7 +857,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111852,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-05",
@@ -604,7 +870,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111857,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-06",
@@ -613,7 +883,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111862,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-08",
@@ -622,7 +896,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111867,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-09",
@@ -631,7 +909,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111872,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-10",
@@ -640,7 +922,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111877,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-11",
@@ -649,7 +935,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111882,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-12",
@@ -658,7 +948,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111887,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-13",
@@ -667,7 +961,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111892,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-15",
@@ -676,7 +974,11 @@
    "op": "KT",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111895,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-16",
@@ -685,7 +987,11 @@
    "op": "KT",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111900,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-17",
@@ -694,7 +1000,11 @@
    "op": "KT",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111905,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-18",
@@ -703,7 +1013,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111912,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-19",
@@ -712,7 +1026,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111917,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-20",
@@ -721,7 +1039,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111922,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-22",
@@ -730,7 +1052,11 @@
    "op": "두산",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111926,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-23",
@@ -739,7 +1065,11 @@
    "op": "두산",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111931,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-24",
@@ -748,7 +1078,11 @@
    "op": "두산",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111936,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-25",
@@ -757,7 +1091,11 @@
    "op": "KIA",
    "park": "광주",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111941,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-26",
@@ -766,7 +1104,11 @@
    "op": "KIA",
    "park": "광주",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111946,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-27",
@@ -775,7 +1117,11 @@
    "op": "KIA",
    "park": "광주",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111951,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-29",
@@ -784,7 +1130,11 @@
    "op": "키움",
    "park": "고척",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111957,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-06-30",
@@ -793,7 +1143,11 @@
    "op": "키움",
    "park": "고척",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111962,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-01",
@@ -802,7 +1156,11 @@
    "op": "키움",
    "park": "고척",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111967,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-08",
@@ -811,7 +1169,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111970,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-09",
@@ -820,7 +1182,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111975,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-10",
@@ -829,7 +1195,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111980,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-11",
@@ -838,7 +1208,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111985,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-13",
@@ -847,7 +1221,11 @@
    "op": "한화",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111988,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-14",
@@ -856,7 +1234,11 @@
    "op": "한화",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111993,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-15",
@@ -865,7 +1247,11 @@
    "op": "한화",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80111998,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-16",
@@ -874,7 +1260,11 @@
    "op": "LG",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112007,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-17",
@@ -883,7 +1273,11 @@
    "op": "LG",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112012,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-18",
@@ -892,7 +1286,11 @@
    "op": "LG",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112017,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-20",
@@ -901,7 +1299,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112022,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-21",
@@ -910,7 +1312,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112027,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-22",
@@ -919,7 +1325,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112032,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-23",
@@ -928,7 +1338,11 @@
    "op": "롯데",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112035,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-24",
@@ -937,7 +1351,11 @@
    "op": "롯데",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112040,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-25",
@@ -946,7 +1364,11 @@
    "op": "롯데",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112045,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-27",
@@ -955,7 +1377,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112048,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-28",
@@ -964,7 +1390,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112053,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-29",
@@ -973,7 +1403,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112058,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-30",
@@ -982,7 +1416,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112067,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-07-31",
@@ -991,7 +1429,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112072,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-01",
@@ -1000,7 +1442,11 @@
    "op": "두산",
    "park": "잠실",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112077,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-03",
@@ -1009,7 +1455,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112081,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-04",
@@ -1018,7 +1468,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112086,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-05",
@@ -1027,7 +1481,11 @@
    "op": "KT",
    "park": "수원",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112091,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-06",
@@ -1036,7 +1494,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112094,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-07",
@@ -1045,7 +1507,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112099,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-08",
@@ -1054,7 +1520,11 @@
    "op": "KIA",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112104,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-10",
@@ -1063,7 +1533,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112111,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-11",
@@ -1072,7 +1546,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112116,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-12",
@@ -1081,7 +1559,11 @@
    "op": "NC",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112121,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-13",
@@ -1090,7 +1572,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112127,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-14",
@@ -1099,7 +1585,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112132,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-15",
@@ -1108,7 +1598,11 @@
    "op": "한화",
    "park": "대전",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112137,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-17",
@@ -1117,7 +1611,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112142,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-18",
@@ -1126,7 +1624,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112147,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-19",
@@ -1135,7 +1637,11 @@
    "op": "키움",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112152,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-20",
@@ -1144,7 +1650,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112155,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-21",
@@ -1153,7 +1663,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112160,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-22",
@@ -1162,7 +1676,11 @@
    "op": "LG",
    "park": "대구",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112165,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-24",
@@ -1171,7 +1689,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112171,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-25",
@@ -1180,7 +1702,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112176,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-26",
@@ -1189,7 +1715,11 @@
    "op": "SSG",
    "park": "문학",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112181,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-27",
@@ -1198,7 +1728,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112186,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-28",
@@ -1207,7 +1741,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112191,
+   "myStarter": "",
+   "opStarter": ""
   },
   {
    "date": "2027-08-29",
@@ -1216,7 +1754,11 @@
    "op": "롯데",
    "park": "사직",
    "result": null,
-   "note": ""
+   "note": "",
+   "tv": "",
+   "daumId": 80112196,
+   "myStarter": "",
+   "opStarter": ""
   }
  ]
 }
