@@ -61,10 +61,12 @@ export function parseStanding(html, season, team = TEAM) {
 async function main() {
   const games = [];
   for (let month = 3; month <= 11; month++) {
-    const url = `${URL_BASE}?leId=1&srIdList=0,9,6&seasonId=${SEASON}&gameMonth=${String(month).padStart(2, "0")}&teamId=${CODE}`;
-    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (samsung-schedule-app)", "Accept": "*/*" } });
-    if (!r.ok) throw new Error(`KBO ${month}월: HTTP ${r.status}`);
-    games.push(...parseMonth(await r.json(), SEASON));
+    // KBO 일정 페이지가 쓰는 것과 같은 방식(POST, 폼 형식)으로 요청합니다.
+    const body = `leId=1&srIdList=${encodeURIComponent("0,9,6")}&seasonId=${SEASON}&gameMonth=${String(month).padStart(2, "0")}&teamId=${CODE}`;
+    const r = await fetch(URL_BASE, { method: "POST", body, headers: { "User-Agent": "Mozilla/5.0 (samsung-schedule-app)", "Accept": "application/json, text/javascript, */*", "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest" } });
+    const text = await r.text();
+    if (!r.ok || !text.trimStart().startsWith("{")) throw new Error(`KBO ${month}월: HTTP ${r.status}, ${r.headers.get("content-type")}, ${r.url}\n${text.slice(0, 300)}`);
+    games.push(...parseMonth(JSON.parse(text), SEASON));
   }
   if (games.length < 100) throw new Error(`경기가 ${games.length}개뿐이라 저장하지 않습니다 (KBO 응답 형식이 바뀌었을 수 있음)`);
   games.sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
